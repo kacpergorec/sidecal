@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <link rel="stylesheet" href="theme.css">
 <style>
-  :root { --hour: 40px; --gutter: 22px; }
+  :root { --hour: 40px; --gutter: 32px; }
   * { box-sizing: border-box; margin: 0; }
   [hidden] { display: none !important; }
   /* "Highlight Active Event": a soft glow along the inside edge of the open sidebar, drawn above everything
@@ -12,13 +12,10 @@
   #glow { position: absolute; inset: 0; z-index: 14; pointer-events: none; border-radius: inherit; transition: box-shadow .3s; }
   body.collapsed #glow { box-shadow: none !important; }
   #backdrop { position: absolute; inset: 0; z-index: 15; background: var(--scrim); }
-  #sel { position: absolute; left: 1px; right: 2px; z-index: 4; border-radius: 6px; pointer-events: none;
-    background: color-mix(in srgb, var(--focus) 22%, transparent); border: 1px solid var(--focus);
-    color: var(--text); padding: 2px 6px; font: 500 10.5px var(--font); }
-  #day { cursor: crosshair; }
 
-  html, body { height: 100%; color: var(--text); overflow: hidden;
-    font: 12px/1.4 var(--font); -webkit-font-smoothing: antialiased; user-select: none; cursor: default; }
+  /* clip, not hidden: a clipped box can never be scrolled (even programmatically), so the header cannot be pushed off the top. */
+  html, body { height: 100%; color: var(--text); overflow: hidden; overflow: clip;
+    font: 12px/1.4 var(--font); -webkit-font-smoothing: antialiased; -webkit-user-select: none; user-select: none; cursor: default; }
   /* Fixed-width content anchored to the screen edge: the window only reveals it, so nothing reflows while it slides. */
   /* Not plain `transparent`: then the body background would be propagated to the whole canvas and fill the
      island margin / edge strip with an opaque colour. 0.5% alpha is invisible but stops the propagation. */
@@ -40,16 +37,25 @@
   :root[data-slide] body.collapsed { width: var(--strip, 10px); min-width: var(--strip, 10px); left: 0; right: auto; }
   :root[data-slide][data-side="left"] body.collapsed { left: calc(var(--ww, 190px) - var(--strip, 10px)); }
   body.collapsed header, body.collapsed #allday, body.collapsed .hour { opacity: 0; pointer-events: none; }
+  /* The hidden header and all-day row must not take space: the strip runs the full height of the screen. */
+  body.collapsed header, body.collapsed #allday { height: 0; min-height: 0; padding-top: 0; padding-bottom: 0; margin: 0; border: 0; overflow: hidden; }
   body.collapsed #msg { display: none; }
   body.collapsed .ev .tm, body.collapsed .ev .tt { display: none; }
   body.collapsed .ev { font-size: 0 !important; padding: 0; border-radius: 2px; left: 1px !important; width: calc(100% - 2px) !important; opacity: var(--pv-op, .6); box-shadow: none; }
   body.collapsed .ev.past { opacity: calc(var(--pv-op, .6) * .5); }
-  body.collapsed .ev.active { opacity: 1; }   /* the running event stays at full strength in the preview */
+  body.collapsed .ev.active { opacity: 1; box-shadow: inset 0 0 0 1.5px var(--text), 0 0 8px color-mix(in srgb, var(--text) 30%, transparent); }   /* the running event stays at full strength in the preview */
   /* Preview: the "now" line crosses the bars; its dot sits in a separate column at the strip's outer edge. */
   body.collapsed { --dot: min(6px, calc(var(--strip, 10px) * .4)); }
-  body.collapsed #day { margin-left: var(--dot); }
+  body.collapsed #day { margin-left: var(--dot); margin-right: 0; }
+  body.collapsed #scroll { padding: 0; }
   body.collapsed #now { left: calc(var(--dot) * -1); }
-  body.collapsed #now::before { width: var(--dot); height: var(--dot); top: calc((1.5px - var(--dot)) / 2); }
+  /* Left-docked: the screen edge is on the left, so the time dot moves to the outer (right) side. */
+  :root[data-side="left"] body.collapsed #day { margin-left: 0; margin-right: var(--dot); }
+  :root[data-side="left"] body.collapsed #now { left: 0; right: calc(var(--dot) * -1); }
+  :root[data-side="left"] body.collapsed #now::before { left: auto; right: 0; }
+  :root[data-side="left"] #now::before { left: auto; right: -4px; }
+  :root[data-side="left"] body.collapsed #now::before { right: 0; }
+  body.collapsed #now::before { left: 0; width: var(--dot); height: var(--dot); top: calc((2px - var(--dot)) / 2); }
   /* Hovering the strip: preview bars fade out in 0.1 s while the sidebar is about to open. */
   /* Transitions live on the collapsed state only: collapsing animates, expanding is instant. */
   body.collapsed { transition: width .16s ease-out, min-width .16s ease-out, left .16s ease-out, right .16s ease-out, top .16s ease-out,
@@ -60,17 +66,17 @@
 
   /* ---- header ---- */
   /* min-height: the buttons are absolutely positioned, so without weekday/date the header would collapse. */
-  header { text-align: center; padding: 10px 40px 9px; border-bottom: 1px solid var(--line); position: relative; min-height: 40px; }
+  header { text-align: left; padding: 14px 48px 8px 16px; position: relative; min-height: 48px; }
   header b, header span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  header b { font: 500 16px/1.15 var(--serif); letter-spacing: -.02em; }
-  header span { margin-top: 2px; color: var(--muted); font-size: 10.5px; letter-spacing: .01em; }
-  header .tools { position: absolute; left: 5px; top: 7px; display: flex; flex-direction: column; gap: 2px; }
-  header .tools.r { left: auto; right: 5px; }
-  header button { width: 24px; height: 24px; display: grid; place-items: center; border: 0; border-radius: 6px;
-    background: transparent; color: var(--muted); cursor: pointer; transition: background-color .12s, color .12s, transform .12s; }
-  header button:hover { background: var(--hover); color: var(--text); }
-  header button:active { transform: scale(.94); }
-  header svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  header b { font: 600 24px/1.1 var(--font); letter-spacing: -.035em; }
+  header span { margin-top: 1px; color: var(--muted); font-size: 12px; letter-spacing: -.01em; }
+  header .tools { position: absolute; top: 12px; display: flex; flex-direction: column; gap: 0; }
+  header .tools.r { right: 12px; }
+  header button { width: 24px; height: 24px; display: grid; place-items: center; border: 0; padding: 0;
+    background: none; color: var(--muted); cursor: pointer; transition: color .12s, transform .12s; }
+  header button:hover { color: var(--text); }
+  header button:active { transform: scale(.92); }
+  header svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   :focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 
   /* ---- timeline ---- */
@@ -78,14 +84,23 @@
   #allday div { border-radius: 6px; padding: 2px 6px; margin-bottom: 2px; font-weight: 500;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #allday div, .ev { background: var(--ev-c); color: var(--ev-ink); font-weight: 600; }
-  #scroll { flex: 1; overflow: hidden; min-height: 0; scrollbar-width: none; }
+  #scroll { flex: 1; overflow: hidden; min-height: 0; padding: 4px 0 12px; scrollbar-width: none; }
   #scroll::-webkit-scrollbar { display: none; }
-  #day { position: relative; height: 100%; /* fit() sets px height when zoomed */ margin-left: var(--gutter); }
+  #mm { position: absolute; right: 3px; width: 5px; border-radius: 3px; background: var(--hover); z-index: 6; pointer-events: none;
+    opacity: 0; transition: opacity .35s ease; }
+  #mm.show { opacity: .5; }
+  #mm.show.act { opacity: 1; transition-duration: .12s; }
+  :root[data-side="left"] #mm { right: auto; left: 3px; }
+  #mm i { position: absolute; left: 0; right: 0; border-radius: 3px; background: color-mix(in srgb, var(--c) 70%, var(--bg)); }
+  #mm .vp { left: -2px; right: -2px; background: none; box-shadow: 0 0 0 1.5px var(--text); }
+  #day { position: relative; height: 100%; /* fit() sets px height when zoomed */ margin-left: var(--gutter); margin-right: 12px; }
   .hour { position: absolute; left: calc(var(--gutter) * -1); right: 0; border-top: 1px solid var(--line); pointer-events: none; }
   .hour span { position: absolute; left: -2px; width: calc(var(--gutter) - 5px); text-align: right; top: -6px;
     background: var(--bg); color: var(--muted); font: 500 9px/12px var(--font); letter-spacing: 0; }
   /* Labels sit centred on their line; the first one would stick out above the grid and get clipped. */
   .hour[data-h="0"] span { top: 1px; }
+  /* The top hour line doubles as the divider under the header; without a header it goes too. */
+  body.no-header .hour[data-h="0"] { border-top-color: transparent; }
   .ev { position: absolute; border-radius: 6px; padding: 0 6px; overflow: hidden; font-weight: 500; line-height: 1.2;
     font-size: var(--ev-fs, 11px); display: flex; align-items: center; gap: 6px; }
   .ev .tt { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -98,23 +113,22 @@
   .ev.l0 { font-size: calc(var(--ev-fs, 11px) - 1px); }
   .ev.mini { font-size: 0; padding: 0; }
   .ev.active { z-index: 7; box-shadow: 0 0 0 1px var(--bg), 0 0 0 2.5px var(--ev-c), 0 0 8px 1px color-mix(in srgb, var(--ev-c) 45%, transparent); }
+  /* Solid entries: the running one gets an ink border (a coloured ring would vanish on its own colour). */
+  :root:not([data-ev="tinted"]) body:not(.collapsed) .ev.active { box-shadow: inset 0 0 0 2px var(--text), 0 0 14px 2px color-mix(in srgb, var(--ev-c) 65%, transparent); }
   .ev.editable { cursor: grab; }
   .ev.dragging { z-index: 8; cursor: grabbing; outline: 2px solid var(--text); outline-offset: -1px; }
   /* Event style "Tinted": a soft tint of the event colour, a hairline in the same hue and a solid bar on the left.
      Only in the open sidebar; the edge preview keeps solid bars. */
-  [data-ev="tinted"] body:not(.collapsed) :is(#allday div, .ev) { background: color-mix(in srgb, var(--ev-c) 18%, var(--bg));
-    border: 1px solid color-mix(in srgb, var(--ev-c) 40%, transparent); color: var(--text); font-weight: 600; }
-  [data-ev="tinted"] body:not(.collapsed) :is(#allday div, .ev)::before { content: ""; position: absolute; left: 3px; top: 3px; bottom: 3px;
-    width: 3px; border-radius: 2px; background: var(--ev-c); }
-  [data-ev="tinted"] body:not(.collapsed) #allday div { position: relative; padding-left: 11px; }
-  [data-ev="tinted"] body:not(.collapsed) .ev { padding-left: 11px; }
-  [data-ev="tinted"] body:not(.collapsed) .ev.l1::before { top: 2px; bottom: 2px; }   /* short entries: keep the bar visible */
-  [data-ev="tinted"] body:not(.collapsed) .ev .tm { font-weight: 500; color: var(--muted); opacity: 1; }
+  [data-ev="tinted"] body:not(.collapsed) :is(#allday div, .ev) { background: color-mix(in srgb, var(--ev-c) var(--tint, 17%), var(--bg));
+    border-left: 3px solid var(--ev-c); border-radius: 6px 8px 8px 6px; color: color-mix(in srgb, var(--ev-c) var(--tint-tx, 72%), var(--tint-tx-base, #000)); font-weight: 600; }
+  [data-ev="tinted"] body:not(.collapsed) .ev.active { background: color-mix(in srgb, var(--ev-c) var(--tint-a, 28%), var(--bg)); color: var(--text);
+    box-shadow: inset 0 0 0 1.5px var(--ev-c), 0 0 14px 2px color-mix(in srgb, var(--ev-c) 65%, transparent); }
+  [data-ev="tinted"] body:not(.collapsed) .ev .tm { font-weight: 400; color: inherit; opacity: .6; }
   #tip { position: absolute; z-index: 12; left: 2px; padding: 2px 7px; border-radius: 6px; background: var(--panel);
     border: 1px solid var(--line); color: var(--text); font: 500 10.5px var(--font); font-variant-numeric: tabular-nums;
     pointer-events: none; white-space: nowrap; }
-  #now { position: absolute; left: calc(var(--gutter) * -1); right: 0; height: 1.5px; background: var(--now); z-index: 10; pointer-events: none; }
-  #now::before { content: ""; position: absolute; left: 0; top: -2.5px; width: 6.5px; height: 6.5px; border-radius: 50%; background: var(--now); }
+  #now { position: absolute; left: 0; right: 0; height: 2px; background: var(--now); z-index: 10; pointer-events: none; }
+  #now::before { content: ""; position: absolute; left: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--now); }
   #msg { margin: 10px; padding: 8px 10px 8px 30px; position: relative; border-radius: 8px; text-align: left; line-height: 1.45; font-size: 11px;
     background: color-mix(in srgb, #ffcc00 22%, var(--bg)); color: var(--text); }
   #msg::before { content: "!"; position: absolute; left: 8px; top: 8px; width: 16px; height: 16px; border-radius: 50%;
@@ -189,19 +203,22 @@
     [data-ev="tinted"] body:not(.collapsed) .ev { padding-left: 10px; }
   }
   html.boot * { transition: none !important; }
+  /* WebKit needs the prefix, and the property must reach every descendant; only text fields stay selectable. */
+  body *, html { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  input, textarea { -webkit-user-select: text; user-select: text; }
 </style>
 </head>
 <body>
 <header>
-  <div class="tools">
-    <button id="gear" title="Settings" aria-label="Settings"><svg viewBox="0 0 16 16"><path d="M2 4h6.5M11.9 4H14M2 8h2.5M7.9 8H14M2 12h7.5M12.9 12H14"/><circle cx="10.2" cy="4" r="1.7"/><circle cx="6.2" cy="8" r="1.7"/><circle cx="11.2" cy="12" r="1.7"/></svg></button>
-  </div>
   <b id="weekday"></b><span id="date"></span>
-  <div class="tools r"><button id="add" title="New event" aria-label="New event"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></button></div>
+  <div class="tools r">
+    <button id="gear" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  </div>
 </header>
 <div id="msg" hidden>Waiting for calendar access…<br>System Settings → Privacy &amp; Security → Calendars</div>
 <div id="allday"></div>
-<div id="scroll"><div id="day"><div id="now"></div><div id="sel" hidden></div></div></div>
+<div id="mm"></div>
+<div id="scroll"><div id="day"><div id="now"></div></div></div>
 
 <div id="glow"></div>
 <div id="backdrop" hidden></div>
@@ -226,7 +243,7 @@ requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement
 const { invoke } = window.__TAURI__.core;
 const { listen } = window.__TAURI__.event;
 const $ = (id) => document.getElementById(id);
-let zoom = 1;  // 1 = whole day fits; >1 only with Zoom Timeline with Scroll
+let timedList = [], zoom = 1, keepScroll = 0, openH = 0, openTop = 0;  // 1 = whole day fits; >1 only with Zoom Timeline with Scroll
 let HOUR = 40, MIN = HOUR / 60;  // fitted to the window height so all 24 h are always visible
 let events = [], calendars = [], cfg = {}, dayStart = 0, scrolled = false, editing = null;
 
@@ -237,14 +254,23 @@ for (let h = 0; h < 24; h++) {
   $('day').appendChild(el);
 }
 
+// Height of the box minus its padding: the timeline must fit inside the padding, not under it.
+const innerH = (b) => { const cs = getComputedStyle(b); return b.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom); };
+
 // Fit 24 hours into the available height, times the zoom factor (always 1 unless scroll zoom is on).
 function fit() {
-  const h = $('scroll').clientHeight;
-  if (!h) return;
+  const box = $('scroll'), col = document.body.classList.contains('collapsed');
   const z = cfg.scroll_zoom ? zoom : 1;
+  // Zoomed edge preview keeps the open panel's scale and screen position (it just stretches to the screen top).
+  const keep = col && z > 1 && openH > 0;
+  const h = keep ? openH : innerH(box);
+  if (!h) return;
   HOUR = (h / 24) * z; MIN = HOUR / 60;
   $('day').style.height = z > 1 ? h * z + 'px' : '';
-  $('scroll').style.overflowY = z > 1 ? 'auto' : 'hidden';
+  box.style.overflowY = z > 1 ? 'auto' : 'hidden';
+  const off = keep ? openTop - keepScroll : 0;   // screen y of the day's top in the open panel
+  $('day').style.marginTop = off > 0 ? off + 'px' : '';
+  if (keep) box.scrollTop = Math.max(0, -off);
   document.querySelectorAll('.hour').forEach((el) => (el.style.top = el.dataset.h * HOUR + 'px'));
   // Small screens get tighter rows: scale entry text with the hour height (9.5-12 px).
   document.documentElement.style.setProperty('--ev-fs', Math.max(9.5, Math.min(12, HOUR * 0.27)) + 'px');
@@ -252,15 +278,20 @@ function fit() {
 
 // One place builds an entry's geometry and content, used by render() and while dragging.
 function styleEv(el, e, start, end) {
-  const top = Math.max(0, (start - dayStart) / 60000) * MIN;
+  let top = Math.max(0, (start - dayStart) / 60000) * MIN;
   const bottom = Math.min(24 * 60, (end - dayStart) / 60000) * MIN;
-  const h = Math.max(16, bottom - top - 1);
+  let h = bottom - top - 1;
+  if (h < 16) {
+    if (e.mode === 'up') { top = Math.max(0, bottom - 16); h = bottom - top - 1; }
+    else h = e.mode === 'thin' ? Math.max(6, h) : 16;
+  }
   el.style.top = top + 'px';
   el.style.height = h + 'px';
   el.classList.remove('l2', 'l1', 'l0', 'mini', 'tall');
   const tier = h >= 40 ? 'l2' : 'l1';
   el.classList.add(tier);
   if (h >= 60) el.classList.add('tall');
+  if (h < 14) el.classList.add('mini');   // too small for text: the name stays in the tooltip
   el.textContent = '';
   const tt = document.createElement('span');
   tt.className = 'tt'; tt.textContent = e.title;
@@ -309,6 +340,7 @@ function applyTheme() {
   if (cfg.island_mode) root.dataset.island = ''; else delete root.dataset.island;
   $('weekday').hidden = !cfg.show_weekday;
   document.querySelector('header').hidden = !cfg.show_header;
+  document.body.classList.toggle('no-header', !cfg.show_header);
   root.style.setProperty('--strip', cfg.strip_width + 'px');
   root.style.setProperty('--pv-op', cfg.preview_opacity);
   $('date').hidden = !cfg.show_date;
@@ -333,6 +365,19 @@ function layout(list) {
   }
   for (const e of list) {
     e.cols = 1 + Math.max(...list.filter((o) => o.start < e.end && o.end > e.start).map((o) => o.col));
+  }
+  // Entries shorter than 16px would be unreadable. They are drawn 16px tall, growing downwards; when the next entry
+  // in the same column starts right after (back-to-back), they grow upwards instead, so the end time stays exact
+  // and nothing is painted over. With no free room above they stay thin.
+  const minMs = (16 / MIN) * 60000;
+  for (const e of list) {
+    e.mode = null;
+    if (e.end - e.start >= minMs) continue;
+    const same = list.filter((o) => o !== e && o.col === e.col);
+    const n = same.filter((o) => o.start >= e.end).sort((a, b) => a.start - b.start)[0];
+    if (!n || n.start - e.start >= minMs) continue;
+    const p = same.filter((o) => o.end <= e.start).sort((a, b) => b.end - a.end)[0];
+    e.mode = !p || p.end <= e.end - minMs ? 'up' : 'thin';
   }
 }
 
@@ -423,7 +468,7 @@ function openColorMenu(m, e, el) {
   menu.innerHTML = '';
   for (const p of PALETTE) {
     const b = document.createElement('button');
-    b.className = 'sw'; b.style.background = tone(p); b.title = p.id;
+    b.className = 'sw'; b.style.background = tone(p); b.title = colorName(p.id);
     b.onmouseenter = () => preview(tone(p));
     b.onmouseleave = () => preview(current);
     b.onclick = () => commit(p.id);
@@ -521,6 +566,7 @@ function render() {
   const shown = events.filter((e) => (cfg.calendars.find((c) => c.id === e.calendar_id) || {}).visible !== false
     && (showHidden || !isHiddenEv(e)));
   const timed = shown.filter((e) => !e.all_day);
+  timedList = timed;
   layout(timed);
   if (cfg.display_all_day_events) {
     for (const e of shown.filter((e) => e.all_day).sort((a, b) => rank(a) - rank(b))) {
@@ -560,8 +606,7 @@ function render() {
 
   // Menu bar: current event with time left, else the next one.
   const cur = timed.find((e) => e.start <= now && e.end > now);
-  $('glow').style.boxShadow = cfg.show_glowing_border && cur && !document.body.classList.contains('collapsed')
-    ? `inset 0 0 10px 0 color-mix(in srgb, ${colorOf(cur)} 70%, transparent)` : 'none';
+  $('glow').style.boxShadow = 'none';
   const next = timed.find((e) => e.start > now);
   let title = t('Calendar');
   if (cur) {
@@ -574,17 +619,11 @@ function render() {
     title = t('No more events');
   }
   invoke('set_title', { title });
+  drawMap();
 
 }
 
-// ---- add / edit -----------------------------------------------------------
-
-function nextFreeSlot() {
-  const busy = events.filter((e) => !e.all_day);
-  let t = Math.ceil(Date.now() / 1800000) * 1800000;
-  while (busy.some((e) => e.start < t + 3600000 && e.end > t)) t += 1800000;
-  return t;
-}
+// ---- edit -----------------------------------------------------------
 
 // Centers the modal on the entry (or the window when there is none), kept fully on screen.
 function placeForm(startMs, endMs, anchored) {
@@ -629,8 +668,8 @@ const remLabel = (m) => (m < 0 ? t('No reminder') : m === 0 ? t('At time of even
   : m % 60 === 0 ? t(m === 60 ? '{n} hour before' : '{n} hours before', { n: m / 60 }) : t('{n} min before', { n: m }));
 let remInitial = -1;
 
-function openForm(ev, startMs, endMs) {
-  editing = ev && ev.id ? ev : null;
+function openForm(ev) {
+  editing = ev;
   // Priority = order in Settings → Calendars: top one is listed first and preselected.
   // Hidden calendars are left out (except the one the edited event already belongs to).
   const idx = (c) => { const i = cfg.calendars.findIndex((p) => p.id === c.id); return i < 0 ? 1e6 : i; };
@@ -639,20 +678,20 @@ function openForm(ev, startMs, endMs) {
     .filter((c) => c.writable && (!hiddenCal(c) || (ev && ev.calendar_id === c.id)))
     .sort((a, b) => idx(a) - idx(b));
   $('f-cal').setItems(writable.map((c) => ({ v: c.id, label: c.title, color: defaultColorOfCal(c) })));
-  const start = ev ? ev.start : startMs ?? (cfg.suggest_events ? nextFreeSlot() : Math.ceil(Date.now() / 900000) * 900000);
-  $('f-title').value = ev ? ev.title : '';
+  const start = ev.start;
+  $('f-title').value = ev.title;
   $('f-start').value = hm24(start);
-  $('f-end').value = hm24(ev ? ev.end : endMs ?? start + 3600000);
-  if (ev) $('f-cal').value = ev.calendar_id;
+  $('f-end').value = hm24(ev.end);
+  $('f-cal').value = ev.calendar_id;
   // Reminder: the event's own (first) alarm; new events get the default from Settings.
-  remInitial = ev ? (ev.alarms && ev.alarms.length ? ev.alarms[0] : -1) : cfg.reminder_minutes ?? -1;
+  remInitial = ev.alarms && ev.alarms.length ? ev.alarms[0] : -1;
   const opts = [-1, 0, 5, 10, 15, 30, 60, 120, 1440];
   if (!opts.includes(remInitial)) opts.push(remInitial);
   $('f-rem').setItems(opts.map((m) => ({ v: m, label: remLabel(m) })), remInitial);
   $('err').textContent = '';
   $('form').hidden = false;
   $('backdrop').hidden = false;
-  placeForm(start, ev ? ev.end : endMs ?? start + 3600000, !!(ev || startMs));
+  placeForm(start, ev.end, true);
   invoke('set_pinned', { pinned: true });
   setTimeout(() => $('f-title').focus(), 50);
 }
@@ -660,46 +699,13 @@ function openForm(ev, startMs, endMs) {
 function closeForm() {
   $('form').hidden = true;
   $('backdrop').hidden = true;
-  $('sel').hidden = true;
   invoke('set_pinned', { pinned: false });
 }
 
-$('add').onclick = () => openForm(null);
 $('gear').onclick = () => invoke('open_settings');
 $('f-cancel').onclick = closeForm;
 $('backdrop').onclick = closeForm;
 
-// Click and drag on the timeline to create an event, then confirm in the modal.
-const SNAP = 15; // minutes
-const minuteAt = (e) => {
-  const y = e.clientY - $('day').getBoundingClientRect().top;
-  return Math.max(0, Math.min(24 * 60, Math.round(y / MIN / SNAP) * SNAP));
-};
-let drag = null;
-$('day').onmousedown = (e) => {
-  if (e.button !== 0 || e.target.closest('.ev') || !$('form').hidden) return;
-  drag = { from: minuteAt(e), to: minuteAt(e), moved: false };
-};
-window.addEventListener('mousemove', (e) => {
-  if (!drag) return;
-  drag.to = minuteAt(e);
-  if (drag.to !== drag.from) drag.moved = true;
-  if (!drag.moved) return;
-  const a = Math.min(drag.from, drag.to), b = Math.max(drag.from, drag.to);
-  const sel = $('sel');
-  sel.hidden = false;
-  sel.style.top = a * MIN + 'px';
-  sel.style.height = Math.max(8, (b - a) * MIN) + 'px';
-  sel.textContent = `${hm(dayStart + a * 60000)} – ${hm(dayStart + b * 60000)}`;
-});
-window.addEventListener('mouseup', () => {
-  if (!drag) return;
-  const { from, to, moved } = drag;
-  drag = null;
-  const a = Math.min(from, to), b = Math.max(from, to);
-  const start = dayStart + a * 60000;
-  openForm(null, start, moved ? dayStart + b * 60000 : start + 3600000);
-});
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeColorMenu(); closeForm(); } });
 
 $('form').onsubmit = async (e) => {
@@ -732,7 +738,8 @@ async function refresh() {
   const d = new Date(); d.setHours(0, 0, 0, 0);
   if (d.getTime() !== dayStart) scrolled = false;
   dayStart = d.getTime();
-  $('weekday').textContent = d.toLocaleDateString(undefined, { weekday: 'long' });
+  const wd = d.toLocaleDateString(undefined, { weekday: 'long' });
+  $('weekday').textContent = wd.charAt(0).toLocaleUpperCase() + wd.slice(1);
   $('date').textContent = d.toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' });
 
   const ok = await invoke('has_access');
@@ -745,19 +752,66 @@ async function refresh() {
 }
 
 function setCollapsed(on) {
+  if (on) {
+    const box = $('scroll');
+    keepScroll = box.scrollTop; openH = innerH(box); openTop = box.getBoundingClientRect().top + parseFloat(getComputedStyle(box).paddingTop);
+  }
   document.body.classList.remove('hover');
   document.body.classList.toggle('collapsed', on);
   if (on) closeForm();
   render();
+  if (!on && zoom > 1) $('scroll').scrollTop = keepScroll;
 }
 new ResizeObserver(() => render()).observe($('scroll'));
+window.addEventListener('scroll', () => { document.scrollingElement.scrollTop = 0; document.body.scrollTop = 0; }, true);
+
+// Mini-map rail on the right edge while zoomed: the whole day as ticks, a frame around what is visible.
+function drawMap() {
+  const mm = $('mm'), box = $('scroll');
+  const on = cfg.scroll_zoom && cfg.show_minimap !== false && zoom > 1.02 && !document.body.classList.contains('collapsed') && box.scrollHeight > box.clientHeight;
+  mm.classList.toggle('show', on);
+  if (!on) return;
+  const cs = getComputedStyle(box), pt = parseFloat(cs.paddingTop), pb = parseFloat(cs.paddingBottom);
+  mm.style.top = box.offsetTop + pt + 'px';
+  mm.style.height = box.clientHeight - pt - pb + 'px';
+  mm.innerHTML = '';
+  for (const e of events.filter((e) => !e.all_day && (cfg.calendars.find((c) => c.id === e.calendar_id) || {}).visible !== false && (showHidden || !isHiddenEv(e)))) {
+    const i = document.createElement('i');
+    i.style.setProperty('--c', colorOf(e));
+    i.style.top = Math.max(0, (e.start - dayStart) / 864e5) * 100 + '%';
+    i.style.height = Math.max(1.2, (Math.min(e.end, dayStart + 864e5) - Math.max(e.start, dayStart)) / 864e5 * 100) + '%';
+    mm.appendChild(i);
+  }
+  const vp = document.createElement('i');
+  vp.className = 'vp';
+  vp.style.top = box.scrollTop / box.scrollHeight * 100 + '%';
+  vp.style.height = box.clientHeight / box.scrollHeight * 100 + '%';
+  mm.appendChild(vp);
+}
+// Fades to a faint resting state when idle; brightens while zooming or scrolling.
+let mmTimer = 0;
+function pokeMap() {
+  const mm = $('mm');
+  mm.classList.add('act');
+  clearTimeout(mmTimer);
+  mmTimer = setTimeout(() => mm.classList.remove('act'), 1100);
+}
+$('scroll').addEventListener('scroll', () => { drawMap(); pokeMap(); });
 
 // Smooth zoom and pan: wheel input only moves a target; a frame loop eases the real values towards it.
 let zoomT = 1, panT = null, anchor = null, anim = 0;
-function relayout() {   // cheap per-frame update: no rebuild of the entries, just new geometry
+function relayout() {
+  pokeMap();   // cheap per-frame update: no rebuild of the entries, just new geometry
   fit();
-  document.querySelectorAll('.ev').forEach((el) => { if (el._e) styleEv(el, el._e, el._e.start, el._e.end); });
+  layout(timedList);
+  document.querySelectorAll('.ev').forEach((el) => {
+    if (!el._e) return;
+    el.style.left = `calc(${(el._e.col / el._e.cols) * 100}% + 3px)`;
+    el.style.width = `calc(${100 / el._e.cols}% - 6px)`;
+    styleEv(el, el._e, el._e.start, el._e.end);
+  });
   $('now').style.top = ((Date.now() - dayStart) / 60000) * MIN + 'px';
+  drawMap();
 }
 function step() {
   anim = 0;
@@ -798,7 +852,6 @@ $('scroll').addEventListener('wheel', (e) => {
 
 listen('collapsed', (e) => setCollapsed(e.payload));
 listen('settings-changed', () => { calendars = []; loadConfig().then(refresh); });
-listen('new-event', () => openForm(null));
 applyI18n();
 loadConfig().then(refresh);
 invoke('slide_mode_enabled').then((on) => { if (on) document.documentElement.dataset.slide = ''; });
@@ -814,6 +867,7 @@ setInterval(async () => {
   if ($('form').hidden) await refresh(); else render();
   haveAccess = $('msg').hidden;
 }, 1000);
+document.addEventListener('selectstart', (e) => { if (!(e.target.closest && e.target.closest('input, textarea'))) e.preventDefault(); });
 </script>
 </body>
 </html>

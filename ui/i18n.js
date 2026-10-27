@@ -2,6 +2,7 @@
 // Copyright 2026 Kacper Górec. Licensed under the Apache License 2.0 (see LICENSE and NOTICE).
 const I18N = {
   pl: {
+    'color:red': 'Czerwony', 'color:coral': 'Koralowy', 'color:orange': 'Pomarańczowy', 'color:yellow': 'Żółty', 'color:lime': 'Limonkowy', 'color:green': 'Zielony', 'color:teal': 'Turkusowy', 'color:blue': 'Niebieski', 'color:purple': 'Fioletowy', 'color:pink': 'Różowy', 'color:brown': 'Brązowy', 'color:gray': 'Szary',
     'Settings': 'Ustawienia', 'Settings…': 'Ustawienia…', 'New event': 'Nowe wydarzenie', 'Event title': 'Tytuł wydarzenia',
     'Cancel': 'Anuluj', 'Save': 'Zapisz', 'Reload': 'Odśwież', 'Untitled': 'Bez tytułu',
     'Waiting for calendar access…': 'Oczekiwanie na dostęp do kalendarza…',
@@ -36,19 +37,21 @@ const I18N = {
     'Keep Above Other Windows': 'Trzymaj nad innymi oknami', 'Keeps the sidebar on top of other windows. Turn it off to let other windows cover it.': 'Utrzymuje panel nad innymi oknami. Wyłącz, aby inne okna mogły go zasłaniać.',
     'Auto-Hide': 'Autoukrywanie', 'Slides the sidebar to the screen edge when the cursor leaves it, and back out when you touch the edge.': 'Chowa panel do krawędzi ekranu, gdy kursor go opuści, i wysuwa po dotknięciu krawędzi.',
     'Island Mode': 'Tryb wyspy', 'Shows the open sidebar as a floating card: transparent margin around it and rounded corners, like a macOS window.': 'Pokazuje otwarty panel jako unoszącą się kartę: przezroczysty margines i zaokrąglone rogi, jak okno macOS.',
-    'Highlight Active Event': 'Wyróżniaj trwające wydarzenie', 'Marks the event happening right now: a ring around its entry and a soft glow along the edge of the open sidebar, in the event colour. In the edge preview it is drawn at full opacity while the other entries stay faded.':
-      'Zaznacza wydarzenie trwające teraz: obwódka wokół wpisu i delikatna poświata wzdłuż krawędzi otwartego panelu w kolorze wydarzenia. W podglądzie na krawędzi jest w pełni widoczne, a pozostałe wpisy pozostają wyblakłe.',
+    'Highlight Active Event': 'Wyróżniaj trwające wydarzenie', 'Marks the event happening right now with a ring around its entry. In the edge preview it is drawn at full opacity while the other entries stay faded.': 'Zaznacza wydarzenie trwające teraz obwódką wokół wpisu. W podglądzie na krawędzi jest w pełni widoczne, a pozostałe wpisy pozostają wyblakłe.',
     'Suggest Events': 'Podpowiadaj wydarzenia', 'When you add an event with the + button or the shortcut, it starts in the next free half-hour slot and lasts an hour, instead of starting right now.': 'Wydarzenie dodane przyciskiem + lub skrótem zaczyna się w najbliższym wolnym półgodzinnym oknie i trwa godzinę, zamiast zaczynać się od razu.',
     'Show Event Duration in Menu Bar': 'Pokazuj czas wydarzenia na pasku menu', 'Show Event Title in Menu Bar': 'Pokazuj tytuł wydarzenia na pasku menu',
     'Use 12-Hour Time Format': 'Format 12-godzinny', 'Shows 1-12 instead of 0-23 (no AM/PM).': 'Pokazuje 1–12 zamiast 0–23 (bez AM/PM).',
     'Zoom Timeline with Scroll': 'Powiększaj oś czasu przewijaniem', 'Hold Ctrl or Cmd and scroll (or pinch on a trackpad) to zoom the timeline in. Plain scroll then moves up and down; zooming fully out fits the whole day again.':
       'Przytrzymaj Ctrl lub Cmd i przewijaj (lub użyj gestu szczypania na gładziku), aby powiększyć oś czasu. Zwykłe przewijanie przesuwa w górę i w dół; pełne oddalenie znów mieści cały dzień.',
+    'Show Zoom Mini-Map': 'Pokazuj minimapę zoomu',
+    'While zoomed in, a thin overview of the whole day appears on the edge of the panel, with a frame around what you see.': 'Przy powiększeniu na krawędzi panelu pojawia się cienki podgląd całego dnia z ramką wokół tego, co widzisz.',
     'Show Time Indicator': 'Pokazuj wskaźnik czasu', 'Show Header': 'Pokazuj nagłówek',
-    'Hides the whole header: weekday, date and the settings and + buttons. Right-click the board for Settings; use the shortcut to add an event.': 'Ukrywa cały nagłówek: dzień tygodnia, datę oraz przyciski ustawień i +. Ustawienia: kliknij panel prawym przyciskiem; wydarzenie dodasz skrótem.',
+    'Hides the whole header: weekday, date and the settings button. Right-click the board for Settings.': 'Ukrywa cały nagłówek: dzień tygodnia, datę i przycisk ustawień. Ustawienia: kliknij panel prawym przyciskiem.',
     'Show Weekday': 'Pokazuj dzień tygodnia', 'Show Date': 'Pokazuj datę', 'Use Global Hotkeys': 'Globalne skróty',
     'Quit SideCal': 'Zakończ SideCal', 'Starting now': 'Zaczyna się teraz', 'Starts in {n} min': 'Zaczyna się za {n} min',
   },
   de: {
+    'color:red': 'Rot', 'color:coral': 'Koralle', 'color:orange': 'Orange', 'color:yellow': 'Gelb', 'color:lime': 'Limette', 'color:green': 'Grün', 'color:teal': 'Türkis', 'color:blue': 'Blau', 'color:purple': 'Violett', 'color:pink': 'Rosa', 'color:brown': 'Braun', 'color:gray': 'Grau',
     'Settings': 'Einstellungen', 'Settings…': 'Einstellungen…', 'New event': 'Neuer Termin', 'Event title': 'Titel des Termins',
     'Cancel': 'Abbrechen', 'Save': 'Sichern', 'Reload': 'Neu laden', 'Untitled': 'Ohne Titel',
     'Waiting for calendar access…': 'Warte auf Kalenderzugriff…',
@@ -83,19 +86,21 @@ const I18N = {
     'Keep Above Other Windows': 'Über anderen Fenstern halten', 'Keeps the sidebar on top of other windows. Turn it off to let other windows cover it.': 'Hält die Seitenleiste über anderen Fenstern. Ausschalten, damit andere Fenster sie verdecken können.',
     'Auto-Hide': 'Automatisch ausblenden', 'Slides the sidebar to the screen edge when the cursor leaves it, and back out when you touch the edge.': 'Schiebt die Seitenleiste an den Bildschirmrand, wenn der Zeiger sie verlässt, und wieder heraus, wenn du den Rand berührst.',
     'Island Mode': 'Insel-Modus', 'Shows the open sidebar as a floating card: transparent margin around it and rounded corners, like a macOS window.': 'Zeigt die geöffnete Seitenleiste als schwebende Karte: transparenter Rand und abgerundete Ecken wie ein macOS-Fenster.',
-    'Highlight Active Event': 'Aktuellen Termin hervorheben', 'Marks the event happening right now: a ring around its entry and a soft glow along the edge of the open sidebar, in the event colour. In the edge preview it is drawn at full opacity while the other entries stay faded.':
-      'Markiert den laufenden Termin: ein Ring um den Eintrag und ein sanftes Leuchten am Rand der geöffneten Seitenleiste in der Terminfarbe. In der Randvorschau wird er voll deckend gezeichnet, während die übrigen Einträge verblasst bleiben.',
+    'Highlight Active Event': 'Aktuellen Termin hervorheben', 'Marks the event happening right now with a ring around its entry. In the edge preview it is drawn at full opacity while the other entries stay faded.': 'Markiert den laufenden Termin mit einem Ring um den Eintrag. In der Randvorschau wird er voll deckend gezeichnet, während die übrigen Einträge verblasst bleiben.',
     'Suggest Events': 'Termine vorschlagen', 'When you add an event with the + button or the shortcut, it starts in the next free half-hour slot and lasts an hour, instead of starting right now.': 'Ein mit der +-Taste oder dem Kürzel angelegter Termin beginnt im nächsten freien Halbstundenfenster und dauert eine Stunde, statt sofort zu beginnen.',
     'Show Event Duration in Menu Bar': 'Termindauer in der Menüleiste zeigen', 'Show Event Title in Menu Bar': 'Termintitel in der Menüleiste zeigen',
     'Use 12-Hour Time Format': '12-Stunden-Format verwenden', 'Shows 1-12 instead of 0-23 (no AM/PM).': 'Zeigt 1–12 statt 0–23 (ohne AM/PM).',
     'Zoom Timeline with Scroll': 'Zeitleiste per Scrollen zoomen', 'Hold Ctrl or Cmd and scroll (or pinch on a trackpad) to zoom the timeline in. Plain scroll then moves up and down; zooming fully out fits the whole day again.':
       'Ctrl oder Cmd halten und scrollen (oder auf dem Trackpad zusammenziehen/spreizen), um die Zeitleiste zu zoomen. Normales Scrollen bewegt dann nach oben und unten; ganz herauszoomen zeigt wieder den ganzen Tag.',
+    'Show Zoom Mini-Map': 'Zoom-Minikarte zeigen',
+    'While zoomed in, a thin overview of the whole day appears on the edge of the panel, with a frame around what you see.': 'Beim Hineinzoomen erscheint am Rand der Leiste eine schmale Übersicht des ganzen Tages mit einem Rahmen um den sichtbaren Ausschnitt.',
     'Show Time Indicator': 'Zeitanzeige zeigen', 'Show Header': 'Kopfzeile zeigen',
-    'Hides the whole header: weekday, date and the settings and + buttons. Right-click the board for Settings; use the shortcut to add an event.': 'Blendet die ganze Kopfzeile aus: Wochentag, Datum sowie die Tasten für Einstellungen und +. Einstellungen per Rechtsklick auf die Leiste; Termine per Kürzel hinzufügen.',
+    'Hides the whole header: weekday, date and the settings button. Right-click the board for Settings.': 'Blendet die ganze Kopfzeile aus: Wochentag, Datum und die Einstellungen-Taste. Einstellungen per Rechtsklick auf die Leiste.',
     'Show Weekday': 'Wochentag zeigen', 'Show Date': 'Datum zeigen', 'Use Global Hotkeys': 'Globale Tastenkürzel verwenden',
     'Quit SideCal': 'SideCal beenden', 'Starting now': 'Beginnt jetzt', 'Starts in {n} min': 'Beginnt in {n} Min.',
   },
   es: {
+    'color:red': 'Rojo', 'color:coral': 'Coral', 'color:orange': 'Naranja', 'color:yellow': 'Amarillo', 'color:lime': 'Lima', 'color:green': 'Verde', 'color:teal': 'Turquesa', 'color:blue': 'Azul', 'color:purple': 'Morado', 'color:pink': 'Rosa', 'color:brown': 'Marrón', 'color:gray': 'Gris',
     'Settings': 'Ajustes', 'Settings…': 'Ajustes…', 'New event': 'Nuevo evento', 'Event title': 'Título del evento',
     'Cancel': 'Cancelar', 'Save': 'Guardar', 'Reload': 'Recargar', 'Untitled': 'Sin título',
     'Waiting for calendar access…': 'Esperando acceso al calendario…',
@@ -130,19 +135,21 @@ const I18N = {
     'Keep Above Other Windows': 'Mantener sobre otras ventanas', 'Keeps the sidebar on top of other windows. Turn it off to let other windows cover it.': 'Mantiene la barra por encima de otras ventanas. Desactívalo para que otras ventanas puedan cubrirla.',
     'Auto-Hide': 'Ocultar automáticamente', 'Slides the sidebar to the screen edge when the cursor leaves it, and back out when you touch the edge.': 'Desliza la barra al borde de la pantalla cuando el cursor la abandona y la saca al tocar el borde.',
     'Island Mode': 'Modo isla', 'Shows the open sidebar as a floating card: transparent margin around it and rounded corners, like a macOS window.': 'Muestra la barra abierta como una tarjeta flotante: margen transparente y esquinas redondeadas, como una ventana de macOS.',
-    'Highlight Active Event': 'Resaltar el evento actual', 'Marks the event happening right now: a ring around its entry and a soft glow along the edge of the open sidebar, in the event colour. In the edge preview it is drawn at full opacity while the other entries stay faded.':
-      'Marca el evento en curso: un aro alrededor de su entrada y un suave resplandor en el borde de la barra abierta, con el color del evento. En la vista previa del borde se dibuja con plena opacidad mientras las demás entradas siguen atenuadas.',
+    'Highlight Active Event': 'Resaltar el evento actual', 'Marks the event happening right now with a ring around its entry. In the edge preview it is drawn at full opacity while the other entries stay faded.': 'Marca el evento en curso con un aro alrededor de su entrada. En la vista previa del borde se dibuja con plena opacidad mientras las demás entradas siguen atenuadas.',
     'Suggest Events': 'Sugerir eventos', 'When you add an event with the + button or the shortcut, it starts in the next free half-hour slot and lasts an hour, instead of starting right now.': 'Al añadir un evento con el botón + o el atajo, empieza en el siguiente hueco libre de media hora y dura una hora, en lugar de empezar ahora mismo.',
     'Show Event Duration in Menu Bar': 'Mostrar duración del evento en la barra de menús', 'Show Event Title in Menu Bar': 'Mostrar título del evento en la barra de menús',
     'Use 12-Hour Time Format': 'Usar formato de 12 horas', 'Shows 1-12 instead of 0-23 (no AM/PM).': 'Muestra 1–12 en lugar de 0–23 (sin AM/PM).',
     'Zoom Timeline with Scroll': 'Zoom de la línea de tiempo con scroll', 'Hold Ctrl or Cmd and scroll (or pinch on a trackpad) to zoom the timeline in. Plain scroll then moves up and down; zooming fully out fits the whole day again.':
       'Mantén Ctrl o Cmd y desplázate (o pellizca en el trackpad) para ampliar la línea de tiempo. El scroll normal sube y baja; al alejar del todo vuelve a caber el día completo.',
+    'Show Zoom Mini-Map': 'Mostrar minimapa del zoom',
+    'While zoomed in, a thin overview of the whole day appears on the edge of the panel, with a frame around what you see.': 'Al ampliar, aparece en el borde del panel una vista fina de todo el día con un marco alrededor de lo que ves.',
     'Show Time Indicator': 'Mostrar indicador de hora', 'Show Header': 'Mostrar encabezado',
-    'Hides the whole header: weekday, date and the settings and + buttons. Right-click the board for Settings; use the shortcut to add an event.': 'Oculta todo el encabezado: día de la semana, fecha y los botones de ajustes y +. Haz clic derecho en el panel para Ajustes; añade eventos con el atajo.',
+    'Hides the whole header: weekday, date and the settings button. Right-click the board for Settings.': 'Oculta todo el encabezado: día de la semana, fecha y el botón de ajustes. Haz clic derecho en el panel para Ajustes.',
     'Show Weekday': 'Mostrar día de la semana', 'Show Date': 'Mostrar fecha', 'Use Global Hotkeys': 'Usar atajos globales',
     'Quit SideCal': 'Salir de SideCal', 'Starting now': 'Empieza ahora', 'Starts in {n} min': 'Empieza en {n} min',
   },
   fr: {
+    'color:red': 'Rouge', 'color:coral': 'Corail', 'color:orange': 'Orange', 'color:yellow': 'Jaune', 'color:lime': 'Citron vert', 'color:green': 'Vert', 'color:teal': 'Sarcelle', 'color:blue': 'Bleu', 'color:purple': 'Violet', 'color:pink': 'Rose', 'color:brown': 'Marron', 'color:gray': 'Gris',
     'Settings': 'Réglages', 'Settings…': 'Réglages…', 'New event': 'Nouvel événement', 'Event title': 'Titre de l’événement',
     'Cancel': 'Annuler', 'Save': 'Enregistrer', 'Reload': 'Recharger', 'Untitled': 'Sans titre',
     'Waiting for calendar access…': 'En attente de l’accès au calendrier…',
@@ -177,15 +184,16 @@ const I18N = {
     'Keep Above Other Windows': 'Garder au-dessus des autres fenêtres', 'Keeps the sidebar on top of other windows. Turn it off to let other windows cover it.': 'Garde la barre au-dessus des autres fenêtres. Désactivez pour que d’autres fenêtres puissent la recouvrir.',
     'Auto-Hide': 'Masquage automatique', 'Slides the sidebar to the screen edge when the cursor leaves it, and back out when you touch the edge.': 'Fait glisser la barre vers le bord de l’écran quand le curseur la quitte, et la ressort quand vous touchez le bord.',
     'Island Mode': 'Mode îlot', 'Shows the open sidebar as a floating card: transparent margin around it and rounded corners, like a macOS window.': 'Affiche la barre ouverte comme une carte flottante : marge transparente et coins arrondis, comme une fenêtre macOS.',
-    'Highlight Active Event': 'Mettre en évidence l’événement en cours', 'Marks the event happening right now: a ring around its entry and a soft glow along the edge of the open sidebar, in the event colour. In the edge preview it is drawn at full opacity while the other entries stay faded.':
-      'Signale l’événement en cours : un anneau autour de son entrée et une douce lueur le long du bord de la barre ouverte, dans la couleur de l’événement. Dans l’aperçu sur le bord, il est affiché en pleine opacité alors que les autres entrées restent estompées.',
+    'Highlight Active Event': 'Mettre en évidence l’événement en cours', 'Marks the event happening right now with a ring around its entry. In the edge preview it is drawn at full opacity while the other entries stay faded.': 'Signale l’événement en cours avec un anneau autour de son entrée. Dans l’aperçu sur le bord, il est affiché en pleine opacité alors que les autres entrées restent estompées.',
     'Suggest Events': 'Suggérer des événements', 'When you add an event with the + button or the shortcut, it starts in the next free half-hour slot and lasts an hour, instead of starting right now.': 'Un événement ajouté avec le bouton + ou le raccourci commence au prochain créneau libre d’une demi-heure et dure une heure, au lieu de commencer tout de suite.',
     'Show Event Duration in Menu Bar': 'Afficher la durée de l’événement dans la barre des menus', 'Show Event Title in Menu Bar': 'Afficher le titre de l’événement dans la barre des menus',
     'Use 12-Hour Time Format': 'Format 12 heures', 'Shows 1-12 instead of 0-23 (no AM/PM).': 'Affiche 1–12 au lieu de 0–23 (sans AM/PM).',
     'Zoom Timeline with Scroll': 'Zoomer la chronologie au défilement', 'Hold Ctrl or Cmd and scroll (or pinch on a trackpad) to zoom the timeline in. Plain scroll then moves up and down; zooming fully out fits the whole day again.':
       'Maintenez Ctrl ou Cmd et faites défiler (ou pincez sur un trackpad) pour zoomer la chronologie. Le défilement simple monte et descend ; un dézoom complet affiche de nouveau toute la journée.',
+    'Show Zoom Mini-Map': 'Afficher la mini-carte du zoom',
+    'While zoomed in, a thin overview of the whole day appears on the edge of the panel, with a frame around what you see.': 'Lors d’un zoom avant, un fin aperçu de toute la journée apparaît sur le bord du panneau, avec un cadre autour de ce que vous voyez.',
     'Show Time Indicator': 'Afficher l’indicateur d’heure', 'Show Header': 'Afficher l’en-tête',
-    'Hides the whole header: weekday, date and the settings and + buttons. Right-click the board for Settings; use the shortcut to add an event.': 'Masque tout l’en-tête : jour de la semaine, date et boutons réglages et +. Clic droit sur la barre pour les Réglages ; ajoutez un événement avec le raccourci.',
+    'Hides the whole header: weekday, date and the settings button. Right-click the board for Settings.': 'Masque tout l’en-tête : jour de la semaine, date et bouton réglages. Clic droit sur la barre pour les Réglages.',
     'Show Weekday': 'Afficher le jour de la semaine', 'Show Date': 'Afficher la date', 'Use Global Hotkeys': 'Raccourcis globaux',
     'Quit SideCal': 'Quitter SideCal', 'Starting now': 'Commence maintenant', 'Starts in {n} min': 'Commence dans {n} min',
   },
@@ -202,6 +210,9 @@ const LANG = (() => {
   return 'en';
 })();
 const DICT = I18N[LANG] || {};
+
+// Palette colour names for swatch tooltips (falls back to the capitalised id).
+const colorName = (id) => DICT['color:' + id] || id.charAt(0).toUpperCase() + id.slice(1);
 
 function t(s, vars) {
   let r = DICT[s] || s;

@@ -216,14 +216,6 @@ fn toggle_sidebar(app: &AppHandle) {
     }
 }
 
-fn new_event(app: &AppHandle) {
-    show_sidebar(app);
-    if let Some(win) = app.get_webview_window("sidebar") {
-        let _ = win.set_focus();
-    }
-    let _ = app.emit("new-event", ());
-}
-
 /// The window keeps its full width and only slides on/off the screen edge (no webview resize,
 /// so nothing can lag or jitter). That is only safe when no other monitor sits on the docked
 /// side, otherwise the hidden part would show up there; then it is resized instead.
@@ -362,7 +354,6 @@ fn apply(app: &AppHandle) {
             });
         };
         bind(&s.shortcuts.toggle, toggle_sidebar);
-        bind(&s.shortcuts.new_event, new_event);
         bind(&s.shortcuts.settings, show_settings);
     }
 
