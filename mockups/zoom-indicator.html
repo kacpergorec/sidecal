@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SideCal – zoom indicator ideas</title>
+<style>
+:root{--font:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:#fff;color:#1d1d1f;font:17px/1.5 var(--font);-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+.top{text-align:center;padding:56px 24px 20px}.top h1{font-size:clamp(34px,5vw,52px);font-weight:600;letter-spacing:-.045em;line-height:1.07}
+.top p{color:#6e6e73;font-size:18px;margin:8px 0 18px}
+.tg{display:inline-flex;background:#f5f5f7;border-radius:980px;padding:3px}.tg button{border:0;background:none;padding:5px 16px;border-radius:980px;font:500 13px var(--font);color:#6e6e73;cursor:pointer}.tg button.on{background:#fff;color:#1d1d1f;box-shadow:0 0 0 1px #e8e8ed}
+.grid{width:min(1180px,100% - 48px);margin:24px auto 80px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:40px 28px}
+.cell{display:flex;flex-direction:column;align-items:center;gap:10px}.cell b{font-weight:600}.cell small{color:#6e6e73;font-size:14px;text-align:center;max-width:270px;margin-top:-6px}
+.stage{width:300px;height:620px;border-radius:28px;padding:16px;display:flex;justify-content:flex-end;overflow:hidden;background:radial-gradient(60% 80% at 15% 20%,#cfe0ff 0%,transparent 60%),radial-gradient(55% 70% at 85% 30%,#f5d4ff 0%,transparent 60%),radial-gradient(70% 80% at 55% 100%,#ffe1c9 0%,transparent 60%),#eef0f8}
+body.dark .stage{background:radial-gradient(60% 80% at 15% 20%,#1c2f5c 0%,transparent 60%),radial-gradient(55% 70% at 85% 30%,#43245c 0%,transparent 60%),radial-gradient(70% 80% at 55% 100%,#5c3320 0%,transparent 60%),#141420}
+.sb{width:190px;height:100%;display:flex;flex-direction:column;overflow:hidden;position:relative;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.2);background:var(--bg);color:var(--ink);--ink:#1d1d1f;--mut:#6e6e73;--ln:#e8e8ed;--bg:#fff;--ac:#0066cc;--chip:#f5f5f7;--now:#ff3b30;--tint:17%;--tx:72%;--txb:#000}
+body.dark .sb{--ink:#f5f5f7;--mut:#a1a1a6;--ln:#2c2c2e;--bg:#000;--ac:#2997ff;--chip:#1c1c1e;--now:#ff453a;--tint:38%;--tx:45%;--txb:#fff}
+.hd{position:relative;padding:14px 44px 8px 16px}.hd .w{font-size:24px;font-weight:600;letter-spacing:-.035em;line-height:1.1}.hd .d{font-size:12px;color:var(--mut)}
+.ib{position:absolute;top:10px;right:8px;width:24px;height:24px;color:var(--mut);display:grid;place-items:center}.ib svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tl{position:relative;flex:1;margin:4px 10px 12px 32px}
+.hr{position:absolute;left:-32px;right:0;border-top:1px solid var(--ln)}.hr i{position:absolute;left:0;top:-7px;width:24px;text-align:right;font:500 9.5px/14px var(--font);font-style:normal;color:var(--mut);background:var(--bg)}
+.ev{position:absolute;left:2px;right:0;padding:4px 8px;font-size:11.5px;font-weight:600;line-height:1.2;overflow:hidden;border-radius:6px 8px 8px 6px;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) var(--tint),var(--bg));color:color-mix(in srgb,var(--c) var(--tx),var(--txb))}
+.ev em{display:block;font:400 10px var(--font);font-style:normal;opacity:.6}
+.ev.a{box-shadow:inset 0 0 0 1.5px var(--c),0 0 14px color-mix(in srgb,var(--c) 50%,transparent);background:color-mix(in srgb,var(--c) 28%,var(--bg));color:var(--ink)}
+body.dark .ev.a{background:color-mix(in srgb,var(--c) 50%,#000)}
+.now{position:absolute;left:-32px;right:0;height:2px;background:var(--now);z-index:5}.now:before{content:"";position:absolute;left:25px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--now)}
+.hint{position:absolute;pointer-events:none}
+/* 1 pill */ .p1{left:50%;bottom:14px;transform:translateX(-50%);background:color-mix(in srgb,var(--ink) 88%,transparent);color:var(--bg);border-radius:980px;padding:4px 12px;font:600 12px var(--font);display:flex;gap:6px;align-items:center;backdrop-filter:blur(10px)}.p1 u{text-decoration:none;opacity:.6;font-weight:500}
+/* 2 minimap */ .m2{position:absolute;right:3px;top:70px;bottom:14px;width:5px;border-radius:3px;background:var(--chip);}.m2 i{position:absolute;left:0;right:0;border-radius:3px;background:color-mix(in srgb,var(--c) 70%,var(--bg))}.m2 .vp{background:none;box-shadow:0 0 0 1.5px var(--ink);border-radius:3px;left:-2px;right:-2px}
+/* 3 header chip */ .c3{position:absolute;left:16px;top:70px}.c3{background:var(--ink);color:var(--bg);border-radius:980px;padding:1px 9px;font:600 11px/18px var(--font)}
+.c3b{position:absolute;left:16px;top:54px;color:var(--mut);font-size:12px}
+/* 4 hud */ .h4{left:50%;top:44%;transform:translate(-50%,-50%);background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(20px) saturate(180%);border-radius:22px;padding:14px 22px;box-shadow:0 0 0 1px var(--ln),0 12px 30px rgba(0,0,0,.25);text-align:center}.h4 b{display:block;font:600 38px/1 var(--font);letter-spacing:-.05em}.h4 span{font-size:11px;color:var(--mut)}
+/* 5 icon */ .i5{position:absolute;right:32px;top:10px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:#fff}.i5 svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.i5 sup{position:absolute;right:-5px;bottom:-4px;background:var(--ink);color:var(--bg);border-radius:8px;font:700 8px/12px var(--font);padding:0 3px}
+/* 6 range */ .r6{left:8px;right:8px;bottom:10px;background:var(--chip);border-radius:14px;padding:7px 10px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 0 0 1px var(--ln)}.r6 b{font:600 12px var(--font)}.r6 span{font-size:10.5px;color:var(--mut)}.r6 u{text-decoration:none;color:var(--ac);font:600 11px var(--font)}
+</style></head><body>
+<div class="top"><h1>Zoom indicator.</h1><p>Six ways to show that the timeline is zoomed in.</p><div class="tg"><button id="bl" class="on">Light</button><button id="bd">Dark</button></div></div>
+<div class="grid" id="g"></div>
+<script>
+const COL={a:'#0a84ff',b:'#bf5af2',c:'#30d158',d:'#ff9f0a',e:'#ff453a',f:'#64d2ff'};
+// zoomed window: 13:00-19:00 shown large
+const S=13,E=19,p=h=>((h-S)/(E-S)*100)+'%',fmt=h=>String(Math.floor(h)).padStart(2,'0')+':'+String(Math.round((h%1)*60)).padStart(2,'0');
+const EV=[[13,14.5,'Focus: sprint',COL.d],[14,15,'Client call',COL.e,1],[15.5,16.5,'Dentist',COL.f],[17,18,'Gym',COL.c]];
+const GEAR='<svg viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>';
+const hd=(extra='')=>`<div class="hd"><div class="w">Tuesday</div><div class="d">27 October 2026</div><div class="ib">${GEAR}</div>${extra}</div>`;
+const tl=()=>`<div class="tl">${Array.from({length:E-S},(_,i)=>`<div class="hr" style="top:${p(S+i)}"><i>${S+i}</i></div>`).join('')}${EV.map(e=>`<div class="ev ${e[4]?'a':''}" style="top:${p(e[0])};height:calc(${p(e[1])} - ${p(e[0])} - 2px);--c:${e[3]}">${e[2]}<em>${fmt(e[0])}–${fmt(e[1])}</em></div>`).join('')}<div class="now" style="top:${p(14.55)}"></div></div>`;
+// minimap: whole day 0-24, ticks + viewport box 13-19
+const mm=`<div class="m2">${[[9,9.5,COL.a],[10,11.5,COL.b],[11.5,12.5,COL.c],[13,14.5,COL.d],[14,15,COL.e],[15.5,16.5,COL.f],[17,18,COL.c],[20,21,COL.d]].map(e=>`<i style="top:${e[0]/24*100}%;height:${(e[1]-e[0])/24*100}%;--c:${e[2]}"></i>`).join('')}<i class="vp" style="top:${S/24*100}%;height:${(E-S)/24*100}%"></i></div>`;
+const MAG='<svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14M5 7h4M7 5v4"/></svg>';
+const V=[
+['Zoom pill','Small floating pill with the factor; click to reset.',`<div class="sb">${hd()}${tl()}<div class="hint p1">2.4× <u>· reset</u></div></div>`],
+['Mini-map rail','Thin day overview on the right edge: event ticks and a frame for what you see.',`<div class="sb">${hd()}${tl()}${mm}</div>`],
+['Header chip','Factor as an ink chip under the date, like the landing page buttons.',`<div class="sb">${hd('<div class="hint c3" style="position:static;display:inline-block;margin-top:6px">2.4×</div>')}${tl()}</div>`],
+['HUD on change','Big frosted “2.4×” appears while zooming and fades out after a second.',`<div class="sb">${hd()}${tl()}<div class="hint h4"><b>2.4×</b><span>13:00 – 19:00</span></div></div>`],
+['Magnifier state','Header icon turns blue with a tiny factor badge; click to reset.',`<div class="sb">${hd(`<div class="i5">${MAG}<sup>2.4×</sup></div>`)}${tl()}</div>`],
+['Visible range','Bottom bar names what you are looking at, with a Reset link.',`<div class="sb">${hd()}${tl()}<div class="hint r6" style="pointer-events:auto"><div><b>13:00 – 19:00</b><br><span>zoom 2.4×</span></div><u>Reset</u></div></div>`],
+];
+document.getElementById('g').innerHTML=V.map((v,i)=>`<div class="cell"><div class="stage">${v[2]}</div><b>${i+1}. ${v[0]}</b><small>${v[1]}</small></div>`).join('');
+bl.onclick=()=>{document.body.classList.remove('dark');bl.classList.add('on');bd.classList.remove('on')};
+bd.onclick=()=>{document.body.classList.add('dark');bd.classList.add('on');bl.classList.remove('on')};
+</script></body></html>

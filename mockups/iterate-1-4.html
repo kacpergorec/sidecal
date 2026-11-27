@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SideCal – iterations on 1 + 4</title>
+<style>
+:root{--font:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:#fff;color:#1d1d1f;font:17px/1.5 var(--font);-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+.top{text-align:center;padding:64px 24px 28px}.top h1{font-size:clamp(36px,5vw,56px);font-weight:600;letter-spacing:-.045em;line-height:1.07}
+.top p{color:#6e6e73;font-size:19px;margin-top:10px}
+.row{width:min(1000px,100% - 48px);margin:0 auto 56px}.row h2{font-size:21px;font-weight:600;letter-spacing:-.03em}.row p{color:#6e6e73;font-size:14px;margin:2px 0 16px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;justify-items:center}
+.stage{width:300px;height:620px;border-radius:28px;padding:16px;display:flex;justify-content:flex-end;overflow:hidden}
+.L{background:radial-gradient(60% 80% at 15% 20%,#cfe0ff 0%,transparent 60%),radial-gradient(55% 70% at 85% 30%,#f5d4ff 0%,transparent 60%),radial-gradient(70% 80% at 55% 100%,#ffe1c9 0%,transparent 60%),#eef0f8}
+.D{background:radial-gradient(60% 80% at 15% 20%,#1c2f5c 0%,transparent 60%),radial-gradient(55% 70% at 85% 30%,#43245c 0%,transparent 60%),radial-gradient(70% 80% at 55% 100%,#5c3320 0%,transparent 60%),#141420}
+.sb{width:190px;height:100%;display:flex;flex-direction:column;overflow:hidden;font-family:var(--font);--ink:#1d1d1f;--mut:#6e6e73;--ln:#e8e8ed;--bg:#fff;--ac:#0066cc;--chip:#f5f5f7;--evbg:#f5f5f7;--evink:#1d1d1f;--aev:#1d1d1f;--aink:#fff;background:var(--bg);color:var(--ink);border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.sb.dk{--ink:#f5f5f7;--mut:#a1a1a6;--ln:#2c2c2e;--bg:#000;--ac:#2997ff;--chip:#1c1c1e;--evbg:#1c1c1e;--evink:#f5f5f7;--aev:#f5f5f7;--aink:#1d1d1f;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+/* header: gear left, + right, as in the app */
+.hd{position:relative;padding:12px 40px 8px;text-align:center}
+.hd .w{font-size:15px;font-weight:600;letter-spacing:-.025em;line-height:1.15}.hd .d{font-size:11.5px;color:var(--mut)}
+.ib{position:absolute;top:11px;width:26px;height:26px;border-radius:50%;border:0;background:var(--chip);color:var(--ink);display:grid;place-items:center}
+.ib.l{left:12px}.ib.r{right:12px}.ib svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.hd.left{text-align:left;padding:14px 46px 6px 16px}.hd.left .w{font-size:24px;font-weight:600;letter-spacing:-.035em;line-height:1.05}.hd.left .d{font-size:12px}
+.hd.left .ib.l{display:none}.hd.left .ib.r{right:42px}.hd.left .ib.g{right:12px;left:auto}
+.tl{position:relative;flex:1;margin:4px 10px 12px 32px}
+.hr{position:absolute;left:-32px;right:0;border-top:1px solid var(--ln)}
+.hr i{position:absolute;left:0;top:-7px;width:24px;text-align:right;font:500 9.5px/14px var(--font);font-style:normal;color:var(--mut);background:var(--bg)}
+.ev{position:absolute;left:2px;right:0;padding:3px 8px;font-size:11px;line-height:1.2;font-weight:600;border-radius:8px;background:var(--evbg);color:var(--evink);overflow:hidden}
+.ev em{display:block;font:400 9.5px var(--font);font-style:normal;opacity:.6}
+.ev.a{background:var(--aev);color:var(--aink)}
+.ev.dot{padding-left:16px}.ev.dot:before{content:"";position:absolute;left:6px;top:6px;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.now{position:absolute;left:-32px;right:0;height:1.5px;background:var(--ac);z-index:5}.now:before{content:"";position:absolute;left:25px;top:-2.5px;width:6.5px;height:6.5px;border-radius:50%;background:var(--ac)}
+/* week strips */
+.wk{display:flex;justify-content:space-between;padding:2px 12px 8px}.wk div{width:22px;text-align:center;font-size:8.5px;color:var(--mut);text-transform:uppercase}
+.wk b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:11.5px;font-weight:500;color:var(--ink);margin-top:2px;text-transform:none}
+.wk .on b{background:var(--ink);color:var(--bg)}.wk .has:after{content:"";display:block;width:3px;height:3px;border-radius:50%;background:var(--mut);margin:1px auto 0}.wk .on.has:after{background:var(--ink)}
+.wk.pill{margin:0 12px 8px;padding:2px;background:var(--chip);border-radius:980px;justify-content:space-between}.wk.pill div{width:22px;font-size:0}.wk.pill b{margin:0;width:23px;height:23px}
+.wk.ring .on b{background:none;box-shadow:inset 0 0 0 1.5px var(--ac);color:var(--ac)}
+.wk.wide{padding:0 14px 8px;border-bottom:1px solid var(--ln);margin-bottom:2px}
+</style></head><body>
+<div class="top"><h1>1 + 4, refined.</h1><p>Light and dark, gear and + back in the header, week strip as an option.</p></div>
+<div id="rows"></div>
+<script>
+const EV=[[9,9.5,'Daily stand-up','#0a84ff'],[10,11.5,'Design review','#bf5af2'],[11.5,12.5,'Lunch with Ania','#30d158'],[13,14.5,'Focus: sprint','#ff9f0a'],[14,15,'Client call','#ff453a',1],[15.5,16.5,'Dentist','#64d2ff'],[17,18,'Gym','#30d158']];
+const S=8,E=20,NOW=14.55,p=h=>((h-S)/(E-S)*100)+'%';
+const fmt=h=>String(Math.floor(h)).padStart(2,'0')+':'+String(Math.round((h%1)*60)).padStart(2,'0');
+const GEAR='<svg viewBox="0 0 16 16"><path d="M2 4h6.5M11.9 4H14M2 8h2.5M7.9 8H14M2 12h7.5M12.9 12H14"/><circle cx="10.2" cy="4" r="1.7"/><circle cx="6.2" cy="8" r="1.7"/><circle cx="11.2" cy="12" r="1.7"/></svg>';
+const PLUS='<svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>';
+const tl=(dot)=>`<div class="tl">${Array.from({length:E-S},(_,i)=>`<div class="hr" style="top:${p(S+i)}"><i>${S+i}</i></div>`).join('')}${EV.map(e=>`<div class="ev ${e[4]?'a':''} ${dot?'dot':''}" style="top:${p(e[0])};height:calc(${p(e[1])} - ${p(e[0])} - 2px);--c:${e[3]}">${e[2]}<em>${fmt(e[0])}–${fmt(e[1])}</em></div>`).join('')}<div class="now" style="top:${p(NOW)}"></div></div>`;
+const hd=(left)=>`<div class="hd ${left?'left':''}"><button class="ib l">${GEAR}</button><div class="w">Tuesday</div><div class="d">27 October 2026</div>${left?`<button class="ib g">${GEAR}</button>`:''}<button class="ib r">${PLUS}</button></div>`;
+const strip=(cls='')=>`<div class="wk ${cls}">${['M','T','W','T','F','S','S'].map((d,i)=>`<div class="${i==1?'on':''} ${[0,1,2,3,4].includes(i)?'has':''}">${d}<b>${26+i-1}</b></div>`).join('')}</div>`;
+const R=[
+['A · Faithful','1 and 4 as they are, with the real header: settings left, + right. Strip off.',(dk)=>`<div class="sb ${dk}">${hd()}${tl()}</div>`],
+['B · With week strip','Strip on: today filled in ink, small dots mark days with events.',(dk)=>`<div class="sb ${dk}">${hd()}${strip()}${tl()}</div>`],
+['C · Left-aligned title','Big editorial title on the left, round buttons top right; ring-style today.',(dk)=>`<div class="sb ${dk}">${hd(1)}${strip('ring')}${tl()}</div>`],
+['D · Compact strip + colour dots','Strip as a pill track under the header; entries keep their calendar colour as a dot.',(dk)=>`<div class="sb ${dk}">${hd()}${strip('pill')}${tl(1)}</div>`],
+];
+document.getElementById('rows').innerHTML=R.map(r=>`<div class="row"><h2>${r[0]}</h2><p>${r[1]}</p><div class="pair"><div class="stage L">${r[2]('')}</div><div class="stage D">${r[2]('dk')}</div></div></div>`).join('');
+</script></body></html>

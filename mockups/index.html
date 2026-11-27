@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SideCal – 10 Apple-style mockups</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:13px/1.4 -apple-system,"SF Pro Text",system-ui,sans-serif;background:#e9e9ee;color:#1d1d1f;padding:32px}
+h1{font:600 26px -apple-system,"SF Pro Display",sans-serif;letter-spacing:-.02em}
+.sub{color:#6e6e73;margin:4px 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px}
+.cell{display:flex;flex-direction:column;gap:10px;align-items:center}
+.cell b{font-weight:600}.cell small{color:#6e6e73;margin-top:-8px;text-align:center;max-width:260px}
+.stage{width:300px;height:620px;border-radius:22px;padding:20px 20px;display:flex;justify-content:flex-end;position:relative;overflow:hidden}
+.w1{background:linear-gradient(160deg,#a8c0ff,#c9a7f5 55%,#ffb7b2)}
+.w2{background:linear-gradient(160deg,#1b2a49,#3b1f5e 60%,#7a2e4d)}
+.w3{background:linear-gradient(160deg,#fbd3a0,#f7a1b5 60%,#a99bf3)}
+.w4{background:linear-gradient(160deg,#cfe8d5,#9ec9e8)}
+.w5{background:#d6d6dc}
+.sb{width:190px;height:100%;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.hd{padding:14px 14px 8px;display:flex;flex-direction:column}
+.tl{position:relative;flex:1;margin-left:30px;margin-right:8px}
+.hr{position:absolute;left:-30px;right:0;border-top:1px solid var(--ln,rgba(0,0,0,.08))}
+.hr i{position:absolute;left:0;top:-7px;width:24px;text-align:right;font:500 9px/14px -apple-system,sans-serif;font-style:normal;color:var(--mut,#8e8e93);background:var(--bg0,transparent)}
+.ev{position:absolute;left:2px;right:0;padding:3px 7px;font-size:11px;line-height:1.2;overflow:hidden}
+.ev em{display:block;font-style:normal;font-size:9.5px;opacity:.7}
+.now{position:absolute;left:-30px;right:0;height:1.5px;background:#ff3b30;z-index:5}
+.now:before{content:"";position:absolute;left:24px;top:-3px;width:7px;height:7px;border-radius:50%;background:#ff3b30}
+.now u{position:absolute;left:-1px;top:-8px;background:#ff3b30;color:#fff;font:600 9px/14px -apple-system;padding:0 4px;border-radius:7px;text-decoration:none}
+
+/* 1 Calendar.app */
+.v1{background:rgba(255,255,255,.92);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.v1 .hd b{font:600 11px -apple-system;color:#ff3b30;text-transform:uppercase;letter-spacing:.05em}.v1 .hd span{font:700 24px -apple-system;letter-spacing:-.02em}
+.v1 .ev{border-radius:5px;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 16%,white);color:color-mix(in srgb,var(--c) 70%,black)}
+/* 2 Glass */
+.v2{background:rgba(255,255,255,.28);backdrop-filter:blur(30px) saturate(1.8);border-radius:20px;border:1px solid rgba(255,255,255,.5);color:#fff;--ln:rgba(255,255,255,.2);--mut:rgba(255,255,255,.75)}
+.v2 .hd b{font:500 12px -apple-system;opacity:.85}.v2 .hd span{font:600 22px -apple-system}
+.v2 .ev{border-radius:10px;background:rgba(255,255,255,.3);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35);color:#fff}
+/* 3 Dark */
+.v3{background:#1c1c1e;border-radius:12px;color:#f2f2f7;--ln:#2c2c2e;--mut:#8e8e93;--bg0:#1c1c1e;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.v3 .hd b{font:600 11px -apple-system;color:#ff453a;text-transform:uppercase;letter-spacing:.05em}.v3 .hd span{font:700 24px -apple-system}
+.v3 .ev{border-radius:6px;background:color-mix(in srgb,var(--c) 28%,#1c1c1e);border-left:3px solid var(--c);color:color-mix(in srgb,var(--c) 40%,white)}
+/* 4 Solid cards */
+.v4{background:#f5f5f7;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.v4 .hd b{font:600 13px -apple-system}.v4 .hd span{font:400 12px -apple-system;color:#6e6e73}
+.v4 .ev{border-radius:12px;background:var(--c);color:#fff;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+/* 6 Widget */
+.v6{background:#fff;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.v6 .hd{flex-direction:row;align-items:center;gap:10px}.v6 .hd big{font:300 46px/1 -apple-system,"SF Pro Display";letter-spacing:-.04em}
+.v6 .hd div b{display:block;font:600 11px -apple-system;color:#ff3b30;text-transform:uppercase}.v6 .hd div span{font:500 11px -apple-system;color:#6e6e73}
+.v6 .ev{border-radius:8px;background:color-mix(in srgb,var(--c) 14%,white);color:#1d1d1f;border-left:4px solid var(--c)}
+/* 7 Island + segmented */
+.v7{background:rgba(250,250,252,.86);backdrop-filter:blur(24px);border-radius:26px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.seg{display:flex;background:rgba(120,120,128,.16);border-radius:9px;padding:2px;margin:4px 14px 8px}.seg i{flex:1;text-align:center;font:500 11px/20px -apple-system;font-style:normal;border-radius:7px}.seg i.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.v7 .hd b{font:700 20px -apple-system}.v7 .hd span{font:500 11px -apple-system;color:#6e6e73}
+.v7 .ev{border-radius:10px;background:color-mix(in srgb,var(--c) 20%,white);color:color-mix(in srgb,var(--c) 75%,black);backdrop-filter:blur(6px)}
+/* 8 Minimal dots */
+.v8{background:#fff;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.12);--ln:transparent}
+.v8 .hd b{font:600 12px ui-monospace,"SF Mono",monospace;letter-spacing:.04em}.v8 .hd span{font:11px ui-monospace,monospace;color:#8e8e93}
+.v8 .hr{border-top:1px dotted #d1d1d6}.v8 .hr i{font-family:ui-monospace,"SF Mono",monospace}
+.v8 .ev{padding-left:12px;background:none;color:#1d1d1f}.v8 .ev:before{content:"";position:absolute;left:2px;top:5px;width:6px;height:6px;border-radius:50%;background:var(--c)}
+/* 9 hero pill */
+.v9{background:#f2f2f7;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.hero{margin:12px;background:#000;color:#fff;border-radius:22px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.hero small{font:500 9px -apple-system;color:#30d158;text-transform:uppercase;letter-spacing:.06em}.hero b{font:600 14px -apple-system}.hero span{font:11px -apple-system;opacity:.6}
+.bar{height:3px;background:#3a3a3c;border-radius:2px;margin-top:6px}.bar i{display:block;height:100%;width:58%;background:#30d158;border-radius:2px}
+.v9 .hd{padding-top:0;padding-bottom:4px}.v9 .hd b{font:600 12px -apple-system;color:#6e6e73}
+.v9 .ev{border-radius:9px;background:#fff;color:#1d1d1f;box-shadow:0 1px 2px rgba(0,0,0,.08);border-left:4px solid var(--c)}
+/* 10 Ring */
+.v10{background:#000;border-radius:20px;color:#fff;--ln:#1c1c1e;--mut:#636366;--bg0:#000}
+.v10 .hd b{font:600 13px -apple-system}.v10 .hd span{font:11px -apple-system;color:#8e8e93}
+.v10 .ev{border-radius:9px;background:#1c1c1e;color:#e5e5ea}
+.v10 .ev.act{background:color-mix(in srgb,var(--c) 30%,#000);box-shadow:inset 0 0 0 1.5px var(--c),0 0 14px color-mix(in srgb,var(--c) 55%,transparent);color:#fff}
+.v10 .ev:not(.act){border-left:3px solid var(--c)}
+/* 5 agenda */
+.v5{background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.v5 .hd b{font:700 22px -apple-system}.v5 .hd span{font:500 12px -apple-system;color:#ff3b30}
+.ag{padding:0 14px;overflow:hidden}.ag div{display:flex;gap:10px;padding:9px 0;border-top:.5px solid #e5e5ea;align-items:flex-start}
+.ag time{width:36px;font:500 11px -apple-system;color:#8e8e93;text-align:right;padding-top:1px}.ag i{width:3px;align-self:stretch;border-radius:2px;background:var(--c)}
+.ag p{font:500 12px -apple-system}.ag small{display:block;font:11px -apple-system;color:#8e8e93}.ag .cur p{color:#ff3b30}
+</style></head><body>
+<h1>SideCal – Apple-style mockups</h1>
+<p class="sub">10 directions for the sidebar. Static previews (08:00–20:00 shown; the real app fits 24 h). Pick numbers you like and I'll build them.</p>
+<div class="grid" id="g"></div>
+<script>
+const EV=[[9,0,9.5,'Daily stand-up','#0a84ff'],[10,0,11.5,'Design review','#bf5af2'],[11,30,12.5,'Lunch with Ania','#30d158'],[13,0,14.5,'Focus: sprint tasks','#ff9f0a'],[14,0,15,'Client call','#ff453a',1],[15.5,0,16.5,'Dentist','#64d2ff'],[17,0,18,'Gym','#30d158']];
+const S=8,E=20,NOW=14.55;
+const fmt=h=>String(Math.floor(h)).padStart(2,'0')+':'+String(Math.round((h%1)*60)).padStart(2,'0');
+function tl(cls,act){
+  const p=h=>((h-S)/(E-S)*100)+'%',hs=[];
+  for(let h=S;h<E;h++)hs.push(`<div class="hr" style="top:${p(h)}"><i>${h}</i></div>`);
+  const ev=EV.map(e=>{const [a,,b,t,c,x]=e;return `<div class="ev ${x&&act?'act':''}" style="top:${p(a)};height:calc(${p(b)} - ${p(a)} - 2px);--c:${c}">${t}<em>${fmt(a)}–${fmt(b)}</em></div>`}).join('');
+  return `<div class="tl">${hs.join('')}${ev}<div class="now" style="top:${p(NOW)}"><u>14:33</u></div></div>`;
+}
+const hd=(a,b)=>`<div class="hd"><b>${a}</b><span>${b}</span></div>`;
+const V=[
+['Calendar.app','Classic: red now-marker, tinted blocks with colour bar.','w1',`<div class="sb v1">${hd('Tuesday','27 October')}${tl('v1')}</div>`],
+['Liquid glass','Translucent blurred sidebar over the wallpaper.','w3',`<div class="sb v2">${hd('Tuesday','27 October')}${tl('v2')}</div>`],
+['Dark macOS','System dark, soft tinted blocks.','w2',`<div class="sb v3">${hd('Tuesday','27 October')}${tl('v3')}</div>`],
+['Solid cards','Big Sur colour cards, large radius.','w4',`<div class="sb v4">${hd('Tuesday','27 October 2026')}${tl('v4')}</div>`],
+['Agenda list','iOS-style list instead of a timeline.','w5',`<div class="sb v5">${hd('Tuesday','27 October')}<div class="ag">${EV.map(e=>`<div class="${e[5]?'cur':''}" style="--c:${e[4]}"><time>${fmt(e[0])}</time><i></i><span><p>${e[3]}</p><small>${fmt(e[0])}–${fmt(e[2])}</small></span></div>`).join('')}</div></div>`],
+['Widget','Big light date numeral like a macOS widget.','w4',`<div class="sb v6"><div class="hd"><big>27</big><div><b>Tuesday</b><span>October 2026</span></div></div>${tl('v6')}</div>`],
+['Floating island + segmented','Day / Agenda switch, very round.','w1',`<div class="sb v7">${hd('Today','Tuesday, 27 October')}<div class="seg"><i class="on">Day</i><i>Agenda</i></div>${tl('v7')}</div>`],
+['Minimal mono','Dots instead of blocks, SF Mono times.','w5',`<div class="sb v8">${hd('TUE 27','OCT 2026')}${tl('v8')}</div>`],
+['Hero pill','Current event as a black Dynamic-Island card.','w3',`<div class="sb v9"><div class="hero"><small>Now</small><b>Client call</b><span>14:00–15:00 · 27 min left</span><div class="bar"><i></i></div></div>${hd('Tuesday 27','')}${tl('v9')}</div>`],
+['Glow ring','OLED black; the active event glows in its colour.','w2',`<div class="sb v10">${hd('Tuesday','27 October')}${tl('v10',1)}</div>`],
+];
+document.getElementById('g').innerHTML=V.map((v,i)=>`<div class="cell"><div class="stage ${v[2]}">${v[3]}</div><b>${i+1}. ${v[0]}</b><small>${v[1]}</small></div>`).join('');
+</script></body></html>

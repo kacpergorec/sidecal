@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SideCal – 15 product-page mockups</title>
+<style>
+:root{--font:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,monospace;--blue:#0066cc;--ink:#1d1d1f;--mut:#6e6e73;--hair:#e8e8ed;--alt:#f5f5f7}
+*{box-sizing:border-box;margin:0}
+body{background:#fff;color:var(--ink);font:17px/1.5 var(--font);-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+.top{text-align:center;padding:72px 24px 40px}.top h1{font-size:clamp(40px,6vw,64px);font-weight:600;letter-spacing:-.045em;line-height:1.07}
+.top p{color:var(--mut);font-size:21px;margin-top:14px;letter-spacing:-.015em}
+.grid{width:min(1180px,100% - 48px);margin:0 auto 80px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:40px 28px}
+.cell{display:flex;flex-direction:column;align-items:center;gap:12px}
+.cell b{font-weight:600;font-size:17px;letter-spacing:-.02em}.cell small{color:var(--mut);font-size:14px;text-align:center;max-width:270px;margin-top:-8px}
+.stage{width:300px;height:620px;border-radius:28px;padding:16px;display:flex;justify-content:flex-end;position:relative;overflow:hidden}
+.L{background:radial-gradient(60% 80% at 15% 20%,#cfe0ff 0%,transparent 60%),radial-gradient(55% 70% at 85% 30%,#f5d4ff 0%,transparent 60%),radial-gradient(70% 80% at 55% 100%,#ffe1c9 0%,transparent 60%),#eef0f8}
+.D{background:radial-gradient(60% 80% at 15% 20%,#1c2f5c 0%,transparent 60%),radial-gradient(55% 70% at 85% 30%,#43245c 0%,transparent 60%),radial-gradient(70% 80% at 55% 100%,#5c3320 0%,transparent 60%),#141420}
+.sb{width:190px;height:100%;display:flex;flex-direction:column;overflow:hidden;position:relative;font-family:var(--font);--ink:#1d1d1f;--mut:#6e6e73;--ln:#e8e8ed;--bg:#fff;--ac:#0066cc;color:var(--ink)}
+.dk{--ink:#f5f5f7;--mut:#a1a1a6;--ln:#2c2c2e;--bg:#000;--ac:#2997ff}
+.hd{padding:14px 16px 8px}
+.hd .w{font-size:13px;color:var(--mut);letter-spacing:-.01em}.hd .t{font-size:24px;font-weight:600;letter-spacing:-.035em;line-height:1.1;color:var(--ink)}
+.tl{position:relative;flex:1;margin:4px 10px 12px 32px}
+.hr{position:absolute;left:-32px;right:0;border-top:1px solid var(--ln)}
+.hr i{position:absolute;left:0;top:-7px;width:24px;text-align:right;font:500 9.5px/14px var(--font);font-style:normal;color:var(--mut);background:var(--bg)}
+.ev{position:absolute;left:2px;right:0;padding:3px 8px;font-size:11px;line-height:1.2;font-weight:600;letter-spacing:-.01em;overflow:hidden}
+.ev em{display:block;font:400 9.5px var(--font);font-style:normal;opacity:.65;letter-spacing:0}
+.now{position:absolute;left:-32px;right:0;height:1.5px;background:var(--ac);z-index:5}.now:before{content:"";position:absolute;left:25px;top:-2.5px;width:6.5px;height:6.5px;border-radius:50%;background:var(--ac)}
+.pill{display:inline-block;background:var(--ink);color:var(--bg);border-radius:980px;padding:1px 9px;font-weight:500}
+kbd{font:500 10px var(--mono);background:var(--alt);border:1px solid #d2d2d7;border-bottom-width:2px;border-radius:6px;padding:1px 6px;color:var(--ink)}
+
+/* 1 */ .v1{background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.14)}.v1 .ev{border-radius:8px;background:var(--alt);color:var(--ink)}.v1 .ev.a{background:var(--ink);color:#fff}
+/* 2 */ .v2{background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(24px);border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.14)}.v2 .big{font-size:72px;font-weight:600;letter-spacing:-.06em;line-height:.95;padding:12px 16px 0}.v2 .ag{padding:0 16px}
+/* 3 */ .v3{background:color-mix(in srgb,#fff 72%,transparent);backdrop-filter:saturate(180%) blur(20px);border-radius:14px;border:1px solid rgba(255,255,255,.7)}.v3 .ev{border-radius:8px;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+/* 4 */ .v4{background:#000;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.5)}.v4 .ev{border-radius:10px;background:#1c1c1e;color:#f5f5f7}.v4 .ev.a{background:#f5f5f7;color:#1d1d1f}
+/* 5 */ .v5{background:#fff;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.14)}.v5 .ev{border-radius:980px;padding:4px 12px;background:var(--alt);color:var(--ink)}.v5 .ev.a{background:var(--ac);color:#fff}
+/* 6 */ .v6{background:#fff;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.12)}.v6 .ev{border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px #d2d2d7}.v6 .ev.a{background:var(--ac);color:#fff;box-shadow:none}
+/* 7 */ .v7{background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.14)}.v7 .ev{border-radius:10px;color:#1d1d1f;background:linear-gradient(135deg,var(--g1),var(--g2))}
+/* 8 */ .v8{background:var(--alt);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.14)}.v8 .nx{font-size:11px;font-weight:600;color:var(--ac);padding:0 16px;margin-top:6px}.v8 .ag{padding:0 16px}
+/* 9 */ .v9{background:rgba(255,255,255,.86);backdrop-filter:blur(24px) saturate(180%);border-radius:22px;padding:6px 12px 12px;gap:8px;box-shadow:0 20px 50px rgba(0,0,0,.14)}
+.card{background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 0 0 1px rgba(0,0,0,.05)}.card small{font-size:10px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}.card b{display:block;font-size:15px;letter-spacing:-.02em;margin-top:2px}.card span{font-size:11px;color:var(--mut)}.card.k{background:var(--ink);color:#fff}.card.k small,.card.k span{color:rgba(255,255,255,.65)}
+/* 10 */ .v10{background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.14)}.v10 .ev{border-radius:8px;background:var(--alt)}.ft{padding:10px 14px;border-top:1px solid var(--ln);font-size:10.5px;color:var(--mut);display:flex;justify-content:space-between;align-items:center}
+/* 11 */ .v11{background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.14)}.wk{display:flex;justify-content:space-between;padding:0 14px 8px}.wk div{text-align:center;font-size:9px;color:var(--mut);width:22px}.wk b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:500;color:var(--ink);margin-top:2px}.wk .on b{background:var(--ink);color:#fff}.v11 .ev{border-radius:8px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--ink);border-left:3px solid var(--c)}
+/* 12 */ .v12{background:rgba(255,255,255,.55);backdrop-filter:saturate(200%) blur(40px);border-radius:32px;border:1px solid rgba(255,255,255,.8);box-shadow:0 30px 60px rgba(0,0,0,.2)}.v12 .ev{border-radius:16px;background:rgba(255,255,255,.75)}.v12 .ev.a{background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+/* 13 */ .v13{background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.14)}.nowbig{padding:14px 16px 12px;border-bottom:1px solid var(--ln)}.nowbig small{font-size:11px;color:var(--ac);font-weight:600}.nowbig .n{font-size:26px;font-weight:600;letter-spacing:-.04em;line-height:1.08;margin:2px 0 4px}.nowbig span{font-size:12px;color:var(--mut)}.prog{height:4px;border-radius:2px;background:var(--hair);margin-top:10px}.prog i{display:block;width:58%;height:100%;border-radius:2px;background:var(--ink)}.v13 .ev{border-radius:7px;background:var(--alt);font-weight:500}
+/* 14 */ .v14{background:#fff;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.12)}.v14 .ev{padding:2px 4px;font-weight:600;border-top:1px solid var(--ink);color:var(--ink)}.v14 .ev em{opacity:.55}.v14 .hr{border-top-color:transparent}
+/* 15 */ .v15{background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.14)}.v15 .rail{position:absolute;left:-7px;top:0;bottom:0;width:1px;background:var(--hair)}.v15 .ev{left:10px;padding:0 0 0 2px;font-weight:600;color:var(--ink)}.v15 .ev:before{content:"";position:absolute;left:-14px;top:5px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--c)}.v15 .ev.a:before{background:var(--c)}
+.ag div{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--ln);align-items:baseline}.ag time{width:34px;font-size:11px;color:var(--mut)}.ag p{font-size:13px;font-weight:600;letter-spacing:-.015em}.ag small{display:block;font-size:11px;color:var(--mut);font-weight:400}.ag .a p{color:var(--ac)}
+</style></head><body>
+<div class="top"><h1>Fifteen more.</h1><p>Same visual language as the landing page: SF type, hairlines, one blue, big calm numerals.</p></div>
+<div class="grid" id="g"></div>
+<script>
+const EV=[[9,9.5,'Daily stand-up','#0a84ff','#d6e8ff','#eaf2ff'],[10,11.5,'Design review','#bf5af2','#f1ddff','#fbeeff'],[11.5,12.5,'Lunch with Ania','#30d158','#d5f5dd','#eafaee'],[13,14.5,'Focus: sprint','#ff9f0a','#ffe8c2','#fff4e0'],[14,15,'Client call','#ff453a','#ffd9d6','#ffeceb',1],[15.5,16.5,'Dentist','#64d2ff','#d0f0ff','#e8f8ff'],[17,18,'Gym','#30d158','#d5f5dd','#eafaee']];
+const S=8,E=20,NOW=14.55,p=h=>((h-S)/(E-S)*100)+'%';
+const fmt=h=>String(Math.floor(h)).padStart(2,'0')+':'+String(Math.round((h%1)*60)).padStart(2,'0');
+const tl=(extra='')=>`<div class="tl">${extra}${Array.from({length:E-S},(_,i)=>`<div class="hr" style="top:${p(S+i)}"><i>${S+i}</i></div>`).join('')}${EV.map(e=>`<div class="ev ${e[6]?'a':''}" style="top:${p(e[0])};height:calc(${p(e[1])} - ${p(e[0])} - 2px);--c:${e[3]};--g1:${e[4]};--g2:${e[5]}">${e[2]}<em>${fmt(e[0])}–${fmt(e[1])}</em></div>`).join('')}<div class="now" style="top:${p(NOW)}"></div></div>`;
+const hd=(w,t)=>`<div class="hd"><div class="w">${w}</div><div class="t">${t}</div></div>`;
+const ag=(rows)=>`<div class="ag">${rows.map(e=>`<div class="${e[6]?'a':''}"><time>${fmt(e[0])}</time><span><p>${e[2]}</p><small>${fmt(e[0])}–${fmt(e[1])}</small></span></div>`).join('')}</div>`;
+const V=[
+['Product page','White card, hairlines, ink for "now".','L',`<div class="sb v1">${hd('Tuesday','27 October')}${tl()}</div>`],
+['Big numeral','Huge “27” like a hero headline, agenda below.','L',`<div class="sb v2"><div class="big">27</div>${hd('Tuesday · October','')}${ag(EV.slice(0,6))}</div>`],
+['Nav-bar glass','Same frosted blur as the site nav.','D',`<div class="sb v3">${hd('Tuesday','27 October')}${tl()}</div>`],
+['Ink black','Apple dark: black, #1c1c1e cards, white “now”.','D',`<div class="sb v4 dk">${hd('Tuesday','27 October')}${tl()}</div>`],
+['Pills','Fully rounded entries, one blue accent.','L',`<div class="sb v5">${hd('Tuesday','27 October')}${tl()}</div>`],
+['One blue','Outlined entries; only the current one is filled blue.','L',`<div class="sb v6">${hd('Tuesday','27 October')}${tl()}</div>`],
+['Wallpaper gradients','Entries tinted with the page’s soft gradient blobs.','L',`<div class="sb v7">${hd('Tuesday','27 October')}${tl()}</div>`],
+['Agenda, calm','Light grey sheet, “Next in 27 min”, hairline list.','L',`<div class="sb v8">${hd('Tuesday','27 October')}<div class="nx">Next · Client call in 27 min</div><div style="height:6px"></div>${ag(EV.slice(0,7))}</div>`],
+['Now & next cards','No timeline: a black “now” card and two next cards.','D',`<div class="sb v9">${hd('Tuesday','27 October')}<div class="card k"><small>Now</small><b>Client call</b><span>14:00–15:00 · 27 min left</span></div><div class="card"><small>Next</small><b>Dentist</b><span>15:30–16:30</span></div><div class="card"><small>Later</small><b>Gym</b><span>17:00–18:00</span></div></div>`],
+['With shortcuts','Timeline plus a footer with the real shortcuts as kbd chips.','L',`<div class="sb v10">${hd('Tuesday','27 October')}${tl()}<div class="ft"><span><kbd>⌃⌥⌘S</kbd> hide</span><span><kbd>⌃⌥⌘N</kbd> new</span></div></div>`],
+['Week strip','Mon–Sun dots under the title, coloured bars.','L',`<div class="sb v11">${hd('Tuesday','27 October')}<div class="wk">${'MTWTFSS'.split('').map((d,i)=>`<div class="${i==1?'on':''}">${d}<b>${26+i-1>31?26+i-1-31:26+i-1}</b></div>`).join('')}</div>${tl()}</div>`],
+['Big glass island','Very round, heavy blur, soft shadow, lifted current card.','L',`<div class="sb v12">${hd('Tuesday','27 October')}${tl()}</div>`],
+['Now hero','Large current event with progress, compact timeline under it.','L',`<div class="sb v13"><div class="nowbig"><small>Now</small><div class="n">Client call</div><span>14:00–15:00 · 27 min left</span><div class="prog"><i></i></div></div>${tl()}</div>`],
+['Editorial lines','No fills: just ink rules and type. Very quiet.','L',`<div class="sb v14">${hd('Tuesday','27 October')}${tl()}</div>`],
+['Dot rail','Events hang off a thin vertical rail with ring markers.','L',`<div class="sb v15">${hd('Tuesday','27 October')}${tl('<div class="rail"></div>')}</div>`],
+];
+document.getElementById('g').innerHTML=V.map((v,i)=>`<div class="cell"><div class="stage ${v[2]}">${v[3]}</div><b>${i+1}. ${v[0]}</b><small>${v[1]}</small></div>`).join('');
+</script></body></html>
