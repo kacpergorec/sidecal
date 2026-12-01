@@ -1,7 +1,7 @@
 {
-  "version": "0.4.1",
+  "version": "0.5.0",
   "assets": {
-    "aarch64": { "url": "https://github.com/kacpergorec/sidecal/releases/download/v0.4.1/SideCal-apple-silicon.zip", "sha256": "2ffac430e2e9a31cbf83e149f56906206a95f19ba7268239ba6263ba5fe622a8" },
-    "x86_64": { "url": "https://github.com/kacpergorec/sidecal/releases/download/v0.4.1/SideCal-intel.zip", "sha256": "2948fa961b1ef532f96ceebbf44515976037ef941ffda00ac0e9b422e99df201" }
+    "aarch64": { "url": "https://github.com/kacpergorec/sidecal/releases/download/v0.5.0/SideCal-apple-silicon.zip", "sha256": "9e127fb422cf2e20d00bebfbb84e5dca8ef99882e7577c01c15730023477e429" },
+    "x86_64": { "url": "https://github.com/kacpergorec/sidecal/releases/download/v0.5.0/SideCal-intel.zip", "sha256": "8b2362bb0b992f58746c9c3d703e7587110c1ea602a1f90b08be158944543701" }
   }
 }
