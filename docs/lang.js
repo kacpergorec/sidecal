@@ -25,7 +25,7 @@
   const done = () => root.classList.remove('i18n-wait');
   setTimeout(done, 1500);
 
-  const INLINE = new Set(['B', 'A', 'CODE', 'KBD', 'EM', 'STRONG']);
+  const INLINE = new Set(['B', 'A', 'CODE', 'KBD', 'EM', 'STRONG', 'IMG']);
   const SKIP = 'svg, script, style, pre, .names, .swap, .theme-toggle';
   const norm = (s) => s.replace(/\s+/g, ' ').trim();
   const s = dict.s;
