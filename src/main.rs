@@ -554,6 +554,9 @@ fn main() {
             updater::init(&handle, update_item.clone());
             let quit = MenuItem::with_id(app, "quit", &i18n::tr("Quit SideCal", 0), true, None::<&str>)?;
             TrayIconBuilder::with_id(TRAY_ID)
+                // Template image: macOS tints it for light and dark menu bars.
+                .icon(tauri::include_image!("icons/menubar@2x.png"))
+                .icon_as_template(true)
                 .title("Calendar")
                 .menu(&Menu::with_items(app, &[&settings_item, &update_item, &quit])?)
                 .show_menu_on_left_click(false)
