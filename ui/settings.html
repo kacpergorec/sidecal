@@ -125,7 +125,10 @@
 <!-- Checkbox settings are filled in from TOGGLES into the groups below (data-keys = which ones). -->
 <section id="gen">
   <div class="grp" data-keys="launch_at_login,check_for_updates"><h3>Startup</h3><div class="list"></div></div>
-  <div class="grp" data-keys="show_title_in_menu_bar,show_duration_in_menu_bar"><h3>Menu bar</h3><div class="list"></div></div>
+  <div class="grp" data-keys="show_title_in_menu_bar,show_duration_in_menu_bar"><h3>Menu bar</h3><div class="list">
+    <div class="row"><span>Menu bar item</span>
+      <div class="seg" id="mb-seg"><button data-v="icon">Icon</button><button data-v="icon_text">Icon and text</button><button data-v="text">Text</button></div></div>
+  </div></div>
   <div class="grp"><h3>AI assistants</h3><div class="list">
     <div class="row"><button id="connect" class="act">Add to Claude and Cursor</button></div>
     <p class="hint" id="connect-out">Registers SideCal's local MCP server with Claude Desktop, Claude Code and Cursor. It only edits their config files; nothing is sent over the network.</p>
@@ -320,11 +323,11 @@ function renderToggles() {
   $('pv-o').value = Math.round(cfg.preview_opacity * 100); $('pv-o-v').textContent = Math.round(cfg.preview_opacity * 100) + '%';
 }
 function renderSeg() {
-  for (const [id, key] of [['theme', 'theme'], ['ev-seg', 'event_style'], ['side-seg', 'side']]) {
+  for (const [id, key] of [['theme', 'theme'], ['ev-seg', 'event_style'], ['side-seg', 'side'], ['mb-seg', 'menu_bar_display']]) {
     $(id).querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.v === cfg[key]));
   }
 }
-for (const [id, key] of [['theme', 'theme'], ['ev-seg', 'event_style'], ['side-seg', 'side']]) {
+for (const [id, key] of [['theme', 'theme'], ['ev-seg', 'event_style'], ['side-seg', 'side'], ['mb-seg', 'menu_bar_display']]) {
   $(id).onclick = (e) => {
     const b = e.target.closest('button'); if (!b) return;
     cfg[key] = b.dataset.v; renderSeg(); if (key === 'theme') applyTheme(); save();

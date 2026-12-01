@@ -32,7 +32,7 @@
 | **Zoom** | Ctrl or Cmd + scroll, or pinch, zooms the timeline in; plain scroll moves it. A mini-map shows where you are in the day. |
 | **Auto-hide** | Slides off the screen edge when you move away, returns when you touch the edge. Left or right side. |
 | **Edge preview** | A thin, faded strip of your day stays on the edge while hidden. |
-| **Menu bar countdown** | "Design review (23m left)" while an event runs, "Standup in 12m" before the next. |
+| **Menu bar countdown** | "Design review (23m left)" while an event runs, "Standup in 12m" before the next. Show it as text, as an icon, or both. |
 | **All your calendars** | iCloud, Google, Exchange and CalDAV, through the macOS Calendar app. |
 | **Your colours, your order** | Recolour calendars and events, set calendar priority, hide single events, highlight the running event. |
 | **Island mode** | Float the sidebar as a card a little off the screen edge. |

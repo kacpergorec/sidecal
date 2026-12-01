@@ -370,6 +370,14 @@ fn apply(app: &AppHandle) {
         bind(&s.shortcuts.settings, show_settings);
     }
 
+    // Menu bar item: icon, icon and text, or text only. The text itself comes from the sidebar (set_title).
+    if let Some(tray) = app.tray_by_id(TRAY_ID) {
+        let icon = (s.menu_bar_display != "text").then(|| tauri::include_image!("icons/menubar@2x.png"));
+        let _ = tray.set_icon(icon);
+        // Template image: macOS tints it for light and dark menu bars.
+        let _ = tray.set_icon_as_template(true);
+    }
+
     let _ = settings::set_launch_at_login(s.launch_at_login);
     let _ = app.emit("settings-changed", ());
 }
@@ -554,9 +562,6 @@ fn main() {
             updater::init(&handle, update_item.clone());
             let quit = MenuItem::with_id(app, "quit", &i18n::tr("Quit SideCal", 0), true, None::<&str>)?;
             TrayIconBuilder::with_id(TRAY_ID)
-                // Template image: macOS tints it for light and dark menu bars.
-                .icon(tauri::include_image!("icons/menubar@2x.png"))
-                .icon_as_template(true)
                 .title("Calendar")
                 .menu(&Menu::with_items(app, &[&settings_item, &update_item, &quit])?)
                 .show_menu_on_left_click(false)

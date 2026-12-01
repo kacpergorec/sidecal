@@ -48,6 +48,8 @@ pub struct Settings {
     pub check_for_updates: bool,
     pub float_above: bool,
     pub auto_hide: bool,
+    /// What the menu bar item shows: "text" | "icon" | "icon_text".
+    pub menu_bar_display: String,
     pub show_title_in_menu_bar: bool,
     pub show_duration_in_menu_bar: bool,
     pub show_glowing_border: bool,
@@ -98,6 +100,7 @@ impl Default for Settings {
             check_for_updates: false,
             float_above: true,
             auto_hide: true,
+            menu_bar_display: "text".into(),
             show_title_in_menu_bar: true,
             show_duration_in_menu_bar: true,
             show_glowing_border: true,
@@ -137,6 +140,9 @@ impl Settings {
         self.preview_opacity = self.preview_opacity.clamp(0.2, 1.0);
         self.reminder_minutes = self.reminder_minutes.clamp(-1, 120);
         self.reveal_delay = (self.reveal_delay.clamp(0.0, 1.0) * 20.0).round() / 20.0;
+        if !matches!(self.menu_bar_display.as_str(), "text" | "icon" | "icon_text") {
+            self.menu_bar_display = "text".into();
+        }
         self
     }
 

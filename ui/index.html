@@ -622,6 +622,8 @@ function render() {
   } else if (cfg.show_title_in_menu_bar) {
     title = t('No more events');
   }
+  // With an icon in the menu bar the word "Calendar" is redundant; icon only shows no text at all.
+  if (cfg.menu_bar_display === 'icon' || (cfg.menu_bar_display === 'icon_text' && title === t('Calendar'))) title = '';
   invoke('set_title', { title });
   drawMap();
 
